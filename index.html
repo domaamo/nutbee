@@ -49,6 +49,8 @@ nav.main a:hover{color:var(--olive2)}
 .hicons{display:flex;gap:4px;align-items:center;margin-inline-start:auto}
 .iconbtn{position:relative;background:none;border:0;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:21px;color:var(--ink);border-radius:50%}
 .iconbtn:hover{background:var(--cream2)}
+.avatarbtn{position:relative;width:40px;height:40px;min-width:40px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:#fff;font-family:'Cairo';font-weight:800;font-size:17px;border:2px solid var(--honey);text-decoration:none;flex-shrink:0}
+.avatarbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:var(--cream2)}
 .badge{position:absolute;top:2px;inset-inline-start:2px;background:var(--honey);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .burger{display:none}
 .hero{padding:48px 0 40px;background:linear-gradient(180deg,var(--cream2),var(--cream))}
@@ -231,7 +233,14 @@ var SUPA_URL='https://phvcujvkmgkjunzmfhrt.supabase.co';
 var SUPA_KEY='sb_publishable_kVSW0gAzVjEd7xKZEuGY1g_j_c90Knv';
 var sb = null;
 try{ sb = window.supabase.createClient(SUPA_URL, SUPA_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}}); }catch(e){ sb = null; }
-if(sb){sb.auth.onAuthStateChange(function(event){if(event==='SIGNED_IN'){var h=location.hash||'';if(h===''||h==='#'||h==='#/'||h.indexOf('access_token')>-1){location.hash='#/account'}}});}
+if(sb){sb.auth.onAuthStateChange(function(event){
+  if(event==='SIGNED_IN'){
+    var shouldGo=false;
+    try{shouldGo=sessionStorage.getItem('nutbee_oauth_redirect')==='1';if(shouldGo)sessionStorage.removeItem('nutbee_oauth_redirect')}catch(e){}
+    if(shouldGo&&(location.hash||'').indexOf('#/account')!==0){location.hash='#/account'}
+  }
+  if(event==='SIGNED_OUT'){try{sessionStorage.removeItem('nutbee_oauth_redirect')}catch(e){}}
+})}
 
 var S = {
   settings:{}, categories:[], products:[], posts:[], faqs:[], zones:[], payMethods:[],
@@ -345,14 +354,24 @@ function freeShipInfo(subAfterDisc){
 /* ---------- التخطيط العام ---------- */
 function headerHTML(){
   var top=set('top_bar_text')||set('announcement_text')||'توصيل لكل محافظات مصر • دفع عند الاستلام أو تحويل على المحفظة • شحن مجاني فوق 500 ج.م';
+  var accountBtn;
+  if(S.user){
+    var md=S.user.user_metadata||{};
+    var avatarUrl=md.avatar_url||md.picture||'';
+    var displayName=md.full_name||md.name||(S.customer&&S.customer.name)||S.user.email||'';
+    var initial=displayName?String(displayName).trim().charAt(0).toUpperCase():'؟';
+    accountBtn='<a class="avatarbtn" href="#/account" title="حسابي" aria-label="حسابي"><span aria-hidden="true">'+esc(initial)+'</span>'+(avatarUrl?'<img src="'+esc(avatarUrl)+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'')+'</a>';
+  } else {
+    accountBtn='<a class="iconbtn" href="#/login" title="تسجيل الدخول" aria-label="تسجيل الدخول">👤</a>';
+  }
   return '<div class="topbar">'+esc(top)+'</div>'
   +'<header class="site"><div class="wrap hbar">'
   +'<button class="iconbtn burger" onclick="toggleMenu()" aria-label="القائمة">☰</button>'
-  +'<a class="logo" href="#/">Nut<span>bee</span></a>'
+  +'<a class="logo" href="#/" title="الرئيسية" aria-label="Nutbee — الرئيسية">Nut<span>bee</span></a>'
   +'<nav class="main" id="mainNav"><a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/blog">المدونة</a><a href="#/about">من نحن</a><a href="#/contact">اتصل بنا</a></nav>'
   +'<div class="hsearch"><input id="hSearch" type="search" placeholder="دوّر على منتج…" aria-label="بحث" onkeydown="if(event.key===\'Enter\')goSearch(this.value)"></div>'
   +'<div class="hicons">'
-  +'<a class="iconbtn" href="'+(S.user?'#/account':'#/login')+'" title="حسابي" aria-label="حسابي">👤</a>'
+  + accountBtn
   +'<a class="iconbtn" href="#/account/wishlist" title="المفضلة" aria-label="المفضلة">♡</a>'
   +'<button class="iconbtn" onclick="openCart()" aria-label="السلة">🛒<span class="badge cartCount" style="display:none">0</span></button>'
   +'</div></div></header>';
@@ -762,8 +781,9 @@ function notFound(){
 /* ---------- الحساب ---------- */
 async function googleLogin(){
   var res=$('#loginErr');
+  try{sessionStorage.setItem('nutbee_oauth_redirect','1')}catch(e){}
   var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
-  if(r.error){if(res)res.innerHTML='<div class="msg err">تسجيل الدخول بجوجل مش متظبط لسه في إعدادات المشروع. اللي ناقص: تفعيل مزوّد Google في Supabase (Authentication ← Providers ← Google) وحط الـ Client ID والـ Client Secret من Google Cloud. لحد ما يتظبط، تقدر تطلب كزائر عادي من غير حساب.</div>'}
+  if(r.error){try{sessionStorage.removeItem('nutbee_oauth_redirect')}catch(e){}if(res)res.innerHTML='<div class="msg err">تسجيل الدخول بجوجل مش متظبط لسه في إعدادات المشروع. اللي ناقص: تفعيل مزوّد Google في Supabase (Authentication ← Providers ← Google) وحط الـ Client ID والـ Client Secret من Google Cloud. لحد ما يتظبط، تقدر تطلب كزائر عادي من غير حساب.</div>'}
 }
 function loginPage(){
   if(S.user){location.hash='#/account';return}
