@@ -270,7 +270,8 @@ article.post p{margin:0 0 16px;font-size:17px}
   --honey:#D99A2B; --honey-d:#B87B1C; --ok:#3E7D2C; --err:#B23C2A;
   --shadow:0 4px 18px rgba(70,72,40,.07);
   --a-side:#FFFFFF; --a-input:#F4F2EA; --a-on-ink:#FFFFFF;
-  display:grid;grid-template-columns:250px 1fr;min-height:100vh;background:var(--cream);color:var(--ink);
+  --a-radius:12px; --a-soft:rgba(92,107,52,.1); --a-info:#2F5F86; --a-info-bg:#E4EEF7;
+  display:grid;grid-template-columns:248px 1fr;min-height:100vh;background:var(--cream);color:var(--ink);
 }
 body.adm-dark .admin-shell{
   --cream:#14160F; --cream2:#262A20; --card:#1E211A; --line:rgba(233,226,200,.13);
@@ -278,26 +279,63 @@ body.adm-dark .admin-shell{
   --honey:#D9A83F; --honey-d:#E9BC5C; --ok:#7FC96B; --err:#E07A6A;
   --shadow:0 10px 26px rgba(0,0,0,.35);
   --a-side:#101208; --a-input:#171A12; --a-on-ink:#1A1503;
+  --a-radius:14px; --a-soft:rgba(217,168,63,.14); --a-info:#8FB8D8; --a-info-bg:rgba(143,184,216,.13);
 }
 .admin-shell input,.admin-shell select,.admin-shell textarea{background:var(--a-input);color:var(--ink);border-color:var(--line)}
-.aside{background:var(--a-side);color:var(--ink);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;border-inline-end:1px solid var(--line)}
-.aside h3{color:var(--ink);font-size:19px;margin-bottom:4px}
-.aside .grp{font-size:12.5px;color:var(--muted);margin:18px 8px 6px;font-weight:800}
-.aside a{display:block;color:var(--muted);padding:9px 10px;border-radius:9px;font-size:14.5px;font-weight:700;transition:background .15s,color .15s}
-.aside a:hover{background:var(--cream2);color:var(--ink)}
-.aside a.on{background:var(--olive);color:var(--a-on-ink)}
-.aside .iconbtn{background:var(--cream2);border-color:var(--line);color:var(--ink);box-shadow:none;font-size:19px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.abar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.abar .abar-burger{display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
-.atheme{margin-inline-start:auto;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;font-size:14.5px;min-height:44px;box-shadow:var(--shadow);transition:border-color .15s,color .15s}
+.aside{background:var(--a-side);color:var(--ink);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:4px;z-index:5}
+.abrand{padding:2px 10px 18px}
+.abrand .alogo{font-size:1.45rem;font-weight:900;font-family:'Cairo';letter-spacing:.2px;color:var(--ink);line-height:1.3}
+.abrand .alogo span{color:var(--olive)}
+.abrand small{display:block;color:var(--muted);font-weight:600;font-size:.82rem;margin-top:1px}
+.aside nav{display:flex;flex-direction:column;gap:4px}
+.aside nav a{display:flex;align-items:center;gap:11px;color:var(--muted);padding:10px 12px;min-height:46px;border-radius:calc(var(--a-radius) - 4px);font-size:.97rem;font-weight:700;transition:background .2s,color .2s}
+.aside nav a svg{width:20px;height:20px;flex:none}
+.aside nav a:hover{background:var(--cream2);color:var(--ink)}
+.aside nav a.on{background:var(--olive);color:var(--a-on-ink)}
+.aside nav a .bdg{margin-inline-start:auto;background:var(--a-soft);color:var(--olive);font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 9px;line-height:1.5}
+.aside nav a.on .bdg{background:rgba(255,255,255,.25);color:inherit}
+.afoot{margin-top:auto;padding:12px 10px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;font-weight:600}
+.afoot .afl{display:flex;gap:14px;margin-bottom:6px}
+.afoot .afl a{color:var(--muted);font-size:.88rem;font-weight:700}
+.afoot .afl a:hover{color:var(--ink)}
+.ascrim{display:none}
+.abar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.abar .abar-burger{display:none;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.abar .abar-burger svg{width:22px;height:22px}
+.asearch{flex:1;max-width:420px;display:flex;align-items:center;gap:9px;background:var(--a-input);border:1px solid var(--line);border-radius:calc(var(--a-radius) - 2px);padding:0 14px;min-height:46px}
+.asearch svg{width:19px;height:19px;color:var(--muted);flex:none}
+.admin-shell .asearch input{border:0;background:transparent;outline:0;width:100%;font-family:inherit;font-size:.95rem;color:var(--ink);min-height:44px;padding:0;box-shadow:none}
+.asearch input::placeholder{color:var(--muted)}
+.atheme{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;font-size:14.5px;min-height:44px;box-shadow:var(--shadow);transition:border-color .15s,color .15s;flex:none;cursor:pointer;font-family:inherit}
 .atheme:hover{border-color:var(--honey);color:var(--honey-d)}
 .atheme svg{width:19px;height:19px;flex:none}
+.awho{margin-inline-start:auto;display:flex;align-items:center;gap:11px;flex:none}
+.awho .wt{text-align:end;line-height:1.3}
+.awho .wt b{display:block;font-size:.95rem;color:var(--ink)}
+.awho .wt small{color:var(--muted);font-weight:600;font-size:.8rem}
+.aavatar{width:44px;height:44px;border-radius:50%;flex:none;background:var(--olive);color:var(--a-on-ink);display:grid;place-items:center;font-weight:900;font-size:1.05rem;font-family:'Cairo'}
 @media(max-width:900px){.abar .abar-burger{display:inline-flex}}
-.amain{padding:24px;background:var(--cream);min-width:0}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:block;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}
+.amain{padding:20px 22px 26px;background:var(--cream);min-width:0}
+.amain h1{font-size:1.35rem;font-weight:900}
+.asub{margin:-8px 0 18px;color:var(--muted);font-weight:600;font-size:.92rem}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--a-radius);padding:18px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:13px;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .3s ease}
 .stat:hover{transform:translateY(-2px)}
-.stat b{font-size:30px;font-family:'Cairo';color:var(--olive);display:block}
+.stat .ic{width:46px;height:46px;flex:none;border-radius:calc(var(--a-radius) - 4px);background:var(--a-soft);color:var(--olive);display:grid;place-items:center}
+.stat .ic svg{width:23px;height:23px}
+.stat .lbl{color:var(--muted);font-weight:700;font-size:.88rem;display:block}
+.stat .val{font-size:1.5rem;font-weight:900;line-height:1.25;font-family:'Cairo';color:var(--ink);display:block}
+.apanel{background:var(--card);border:1px solid var(--line);border-radius:var(--a-radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.apanel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.apanel-head h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)}
+.apanel-head span{color:var(--muted);font-weight:700;font-size:.85rem}
+.achart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:20px}
+.acol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;min-width:0}
+.aval{font-size:.78rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.ach-bar{width:min(44px,70%);border-radius:8px 8px 4px 4px;background:var(--olive);opacity:.92;min-height:3px}
+.ach-bar.today{box-shadow:0 0 0 3px var(--a-soft)}
+.ach-day{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.pill.info{background:var(--a-info-bg);color:var(--a-info)}
 body.adm-dark .admin-shell .btn-honey{color:#1A1503}
 body.adm-dark .admin-shell .pill.g,body.adm-dark .modal .pill.g{background:rgba(127,201,107,.15);color:#7FC96B}
 body.adm-dark .admin-shell .pill.y,body.adm-dark .modal .pill.y{background:rgba(232,184,75,.15);color:#E8B84B}
@@ -309,9 +347,9 @@ body.adm-dark .admin-shell .note-red,body.adm-dark .modal .note-red{background:r
 body.adm-dark .modal .box{background:#1E211A;color:#F2EFE2;--cream2:#262A20;--card:#262A20;--line:rgba(233,226,200,.16);--ink:#F2EFE2;--muted:#A3A892;--olive:#D9A83F;--olive2:#E9BC5C;--ok:#7FC96B;--err:#E07A6A}
 body.adm-dark .modal input,body.adm-dark .modal select,body.adm-dark .modal textarea{background:#171A12;color:#F2EFE2;border-color:rgba(233,226,200,.16)}
 body.adm-dark .modal .btn-olive,body.adm-dark .modal .btn-honey{color:#1A1503}
-table.adm{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
-table.adm th{background:var(--cream2);font-family:'Cairo';padding:11px 12px;text-align:right}
-table.adm td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.adm{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--a-radius,12px);overflow:hidden;font-size:14.5px}
+table.adm th{color:var(--muted);font-family:'Cairo';font-size:.85rem;font-weight:800;padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.adm td{padding:13px 10px;border-top:1px solid var(--line);vertical-align:middle;font-weight:600}
 .pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:800}
 .pill.g{background:#E4F2E9;color:var(--ok)} .pill.y{background:#FBF0DA;color:var(--honey-d)} .pill.r{background:#F9E7E5;color:var(--err)} .pill.n{background:var(--cream2);color:var(--muted)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -358,15 +396,23 @@ main{animation:pagein .35s ease}
   .filters{display:none}.filters.open{display:block;margin-bottom:16px}
   .prod{grid-template-columns:1fr}
   .admin-shell{grid-template-columns:1fr}
-  .aside{position:fixed;z-index:110;inset-inline-start:0;width:270px;transform:translateX(100%);transition:.2s}
-  [dir=rtl] .aside{transform:translateX(-100%)}
-  .aside.open{transform:none!important}
-  .statgrid{grid-template-columns:repeat(2,1fr)} .f2,.f3{grid-template-columns:1fr}
+  .aside{position:fixed;top:0;bottom:0;height:auto;z-index:110;inset-inline-start:0;width:262px;box-shadow:0 0 60px rgba(0,0,0,.3);transform:translateX(110%);transition:transform .28s ease}
+  .aside.open{transform:none}
+  .ascrim{display:block;position:fixed;inset:0;z-index:105;background:rgba(15,14,5,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  .admin-shell.nav-open .ascrim{opacity:1;pointer-events:auto}
+  .amain{padding:16px 14px 20px}
+  .asearch{max-width:none}
+  .awho .wt{display:none}
+  .atheme span{display:none}
+  .atheme{padding:8px 12px}
+  .statgrid{grid-template-columns:repeat(2,1fr);gap:10px} .f2,.f3{grid-template-columns:1fr}
+  .stat{padding:14px}
+  .stat .val{font-size:1.25rem}
   table.adm,table.adm tbody,table.adm tr,table.adm td{display:block;width:100%}
   table.adm thead{display:none}
-  table.adm tr{border-top:1px solid var(--line);padding:8px 0}
-  table.adm td{border:0;padding:6px 12px}
-  table.adm td::before{content:attr(data-l);font-weight:800;color:var(--muted);display:block;font-size:12px}
+  table.adm tr{border-top:1px solid var(--line);padding:12px 4px}
+  table.adm td{border:0;padding:3px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  table.adm td::before{content:attr(data-l);font-weight:800;color:var(--muted);font-size:.82rem;flex:none}
 }
 @media(max-width:480px){ .g-cats{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr} .hero .row .btn{flex:1} .hero{min-height:72vh} .hero p{font-size:17px} .logo{font-size:23px} .hbar{gap:8px;height:60px} .hicons{gap:5px} .profile-menu{width:min(288px,calc(100vw - 16px))} .profile-menu.wish-menu{width:min(352px,calc(100vw - 16px))} }
 </style>
@@ -1283,20 +1329,62 @@ async function adminLogin(){
   location.hash='#/admin';route();
 }
 var A={data:{}};
+var ADM_BADGES={orders:0,abandoned:0,reviews:0};
+var ICO={
+dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+orders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>',
+box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>',
+people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg>',
+tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4l9 9-6.5 6.5a2 2 0 0 1-2.8 0L3 12.8z"/><circle cx="8" cy="8" r="1.6"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg>',
+cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.35.95a7 7 0 0 0-2.42-1.4L13.7 2.6h-3.4l-.39 2.54a7 7 0 0 0-2.42 1.4l-2.35-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.35-.95a7 7 0 0 0 2.42 1.4l.39 2.54h3.4l.39-2.54a7 7 0 0 0 2.42-1.4l2.35.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4z"/></svg>',
+money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>',
+trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>'
+};
+function admSection(cur){
+  if(cur==='#/admin')return 'dash';
+  if(cur.indexOf('orders')>=0||cur.indexOf('order/')>=0)return 'orders';
+  if(cur.indexOf('products')>=0||cur.indexOf('categories')>=0||cur.indexOf('stock')>=0)return 'products';
+  if(cur.indexOf('customer')>=0)return 'customers';
+  if(cur.indexOf('coupons')>=0||cur.indexOf('loyalty')>=0)return 'coupons';
+  if(cur.indexOf('posts')>=0||cur.indexOf('faqs')>=0||cur.indexOf('messages')>=0)return 'blog';
+  if(cur.indexOf('abandoned')>=0)return 'abandoned';
+  if(cur.indexOf('reviews')>=0)return 'reviews';
+  if(cur.indexOf('settings')>=0)return 'settings';
+  return '';
+}
 function asideHTML(cur){
-  function L(href,label){return '<a href="'+href+'" class="'+(cur===href?'on':'')+'">'+label+'</a>'}
-  return '<button class="iconbtn" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\')">☰</button><h3>Nutbee — الإدارة</h3>'
-  +L('#/admin','الرئيسية')
-  +'<div class="grp">الطلبات</div>'+L('#/admin/orders','كل الطلبات')+L('#/admin/orders?pay=review','مستنية مراجعة دفع')+L('#/admin/orders?guest=1','طلبات الزوار')
-  +'<div class="grp">المنتجات</div>'+L('#/admin/products','المنتجات')+L('#/admin/categories','التصنيفات')+L('#/admin/stock','المخزون')
-  +'<div class="grp">العملاء</div>'+L('#/admin/customers','العملاء')
-  +'<div class="grp">المحتوى</div>'+L('#/admin/posts','المدونة')+L('#/admin/faqs','الأسئلة الشائعة')+L('#/admin/reviews','التقييمات')+L('#/admin/messages','رسائل التواصل')
-  +'<div class="grp">التسويق</div>'+L('#/admin/coupons','الكوبونات')+L('#/admin/loyalty','الولاء')+L('#/admin/abandoned','السلات المتروكة')
-  +'<div class="grp">الإعدادات</div>'+L('#/admin/settings','الإعدادات')
-  +'<div style="margin-top:20px"><a href="#/">← عرض المتجر</a><a href="#" onclick="doLogout();return false">تسجيل الخروج</a></div>';
+  var sec=admSection(cur);
+  function L(key,href,icon,label,badge){
+    return '<a href="'+href+'" class="'+(sec===key?'on':'')+'" onclick="document.querySelector(\'.aside\').classList.remove(\'open\');document.querySelector(\'.admin-shell\').classList.remove(\'nav-open\')">'+icon+label+(badge?'<span class="bdg">'+badge+'</span>':'')+'</a>';
+  }
+  return '<div class="abrand"><div class="alogo">Nut<span>bee</span></div><small>لوحة تحكم الأدمن</small></div><nav>'
+  +L('dash','#/admin',ICO.dash,'لوحة التحكم',0)
+  +L('orders','#/admin/orders',ICO.orders,'الطلبات',ADM_BADGES.orders||0)
+  +L('products','#/admin/products',ICO.box,'المنتجات',0)
+  +L('customers','#/admin/customers',ICO.people,'العملاء',0)
+  +L('coupons','#/admin/coupons',ICO.tag,'الكوبونات والولاء',0)
+  +L('blog','#/admin/posts',ICO.chat,'المدونة والأسئلة',0)
+  +L('abandoned','#/admin/abandoned',ICO.cart,'السلات المتروكة',ADM_BADGES.abandoned||0)
+  +L('reviews','#/admin/reviews',ICO.star,'التقييمات',ADM_BADGES.reviews||0)
+  +L('settings','#/admin/settings',ICO.gear,'الإعدادات',0)
+  +'</nav><div class="afoot"><div class="afl"><a href="#/">عرض المتجر</a><a href="#" onclick="doLogout();return false">تسجيل الخروج</a></div>Nutbee Admin</div>';
+}
+function admWho(){
+  var em=(S.user&&S.user.email)||'admin';
+  var nm=em.split('@')[0].replace(/[._-]+/g,' ').trim()||em;
+  return {name:nm,letter:(nm.charAt(0)||'A').toUpperCase()};
 }
 function adminShell(cur,body){
-  document.getElementById('app').innerHTML='<div class="admin-shell"><aside class="aside">'+asideHTML(cur)+'</aside><div class="amain"><div class="abar"><button class="iconbtn abar-burger" aria-label="فتح القائمة" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="atheme" id="admThemeBtn" onclick="toggleAdmTheme()" aria-label="تبديل الوضع الفاتح والداكن"></button></div>'+body+'</div></div>';
+  var w=admWho();
+  document.getElementById('app').innerHTML='<div class="admin-shell"><div class="ascrim" onclick="document.querySelector(\'.aside\').classList.remove(\'open\');this.parentElement.classList.remove(\'nav-open\')"></div><aside class="aside">'+asideHTML(cur)+'</aside><div class="amain"><div class="abar"><button class="abar-burger" aria-label="فتح القائمة" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\');document.querySelector(\'.admin-shell\').classList.toggle(\'nav-open\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+  +'<label class="asearch">'+ICO.search+'<input type="search" id="admSearch" placeholder="دوّر برقم الطلب أو اسم العميل…" aria-label="بحث في الطلبات" onkeydown="if(event.key===\'Enter\'){location.hash=\'#/admin/orders?q=\'+encodeURIComponent(this.value)}"></label>'
+  +'<button class="atheme" id="admThemeBtn" onclick="toggleAdmTheme()" aria-label="تبديل الوضع الفاتح والداكن"></button>'
+  +'<div class="awho"><div class="wt"><b>'+esc(w.name)+'</b><small>مدير المتجر</small></div><div class="aavatar" aria-hidden="true">'+esc(w.letter)+'</div></div>'
+  +'</div>'+body+'</div></div>';
   applyAdmTheme();
   window.scrollTo(0,0);
 }
@@ -1326,31 +1414,50 @@ async function adminPage(sub){
 }
 async function adminDashboard(){
   adminShell('#/admin','<div class="spin">بنحمّل…</div>');
-  var today=new Date();today.setHours(0,0,0,0);
   var r=await Promise.all([
     sb.from('orders').select('*').order('created_at',{ascending:false}),
     sb.from('products').select('*'),
     sb.from('reviews').select('id',{count:'exact',head:true}).eq('status','pending'),
-    sb.from('abandoned_carts').select('id',{count:'exact',head:true}).eq('status','abandoned')
+    sb.from('abandoned_carts').select('id',{count:'exact',head:true}).eq('status','abandoned'),
+    sb.from('customers').select('id',{count:'exact',head:true})
   ]);
   var orders=r[0].data||[],prods=r[1].data||[];
   var needReview=orders.filter(function(o){return o.payment_status==='awaiting_review'});
-  var todayOrders=orders.filter(function(o){return new Date(o.created_at)>=today});
-  var todaySales=todayOrders.filter(function(o){return o.status!=='cancelled'}).reduce(function(a,o){return a+Number(o.total)},0);
-  var outStock=prods.filter(function(p){return p.stock_quantity<=0});
-  function stat(href,n,label){return '<a class="stat" href="'+href+'"><b>'+n+'</b>'+label+'</a>'}
-  var last5=orders.slice(0,5).map(function(o){return '<tr><td data-l="رقم الطلب"><b style="direction:ltr;display:inline-block">'+esc(o.order_number)+'</b></td><td data-l="الاسم">'+esc(o.customer_name)+'</td><td data-l="الإجمالي">'+fmt(o.total)+'</td><td data-l="حالة الدفع">'+(PAY_AR[o.payment_status]||o.payment_status)+'</td><td data-l="الحالة">'+(STATUS_AR[o.status]||o.status)+'</td><td data-l="الوقت">'+relTime(o.created_at)+'</td><td><a class="btn btn-olive btn-sm" href="#/admin/order/'+o.id+'">فتح</a></td></tr>'}).join('');
+  ADM_BADGES.orders=needReview.length;ADM_BADGES.abandoned=r[3].count||0;ADM_BADGES.reviews=r[2].count||0;
+  var live=orders.filter(function(o){return o.status!=='cancelled'});
+  var totalSales=live.reduce(function(a,o){return a+Number(o.total)},0);
+  var avgOrder=live.length?Math.round(totalSales/live.length):0;
+  function stat(href,icon,n,label){return '<a class="stat" href="'+href+'"><span class="ic">'+icon+'</span><span><span class="lbl">'+label+'</span><span class="val">'+n+'</span></span></a>'}
+  /* رسم بياني: مبيعات آخر 7 أيام من الطلبات الحقيقية */
+  var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var days=[],weekTotal=0;
+  for(var i=6;i>=0;i--){
+    var d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-i);
+    var d1=new Date(d0);d1.setDate(d1.getDate()+1);
+    var v=orders.filter(function(o){return o.status!=='cancelled'&&new Date(o.created_at)>=d0&&new Date(o.created_at)<d1}).reduce(function(a,o){return a+Number(o.total)},0);
+    days.push({d:DAYS[d0.getDay()],v:v,today:i===0});weekTotal+=v;
+  }
+  var maxV=Math.max.apply(null,days.map(function(x){return x.v}).concat([1]));
+  var chart=days.map(function(x){return '<div class="acol"><div class="aval">'+Number(x.v).toLocaleString('en-US')+'</div><div class="ach-bar'+(x.today?' today':'')+'" style="height:'+Math.max(2,Math.round(x.v/maxV*100))+'%"></div><div class="ach-day">'+x.d+'</div></div>'}).join('');
+  function ordPill(o){
+    if(o.payment_status==='rejected'||o.status==='payment_rejected'||o.status==='cancelled')return '<span class="pill r">'+(STATUS_AR[o.status]||o.status)+'</span>';
+    if(o.status==='delivered'||o.status==='payment_confirmed'||o.payment_status==='paid')return '<span class="pill g">'+(STATUS_AR[o.status]||o.status)+'</span>';
+    if(o.status==='shipped')return '<span class="pill info">'+(STATUS_AR[o.status]||o.status)+'</span>';
+    return '<span class="pill y">'+(STATUS_AR[o.status]||o.status)+'</span>';
+  }
+  var last5=orders.slice(0,5).map(function(o){return '<tr><td data-l="رقم الطلب"><b style="direction:ltr;display:inline-block">'+esc(o.order_number)+'</b></td><td data-l="العميل">'+esc(o.customer_name)+'</td><td data-l="الإجمالي">'+fmt(o.total)+'</td><td data-l="طريقة الدفع">'+esc(o.payment_method_name||'—')+'</td><td data-l="الحالة">'+ordPill(o)+'</td><td><div style="display:flex;gap:6px;flex-wrap:wrap">'+(o.payment_status==='awaiting_review'?'<button class="btn btn-olive btn-sm" onclick="quickPay(\''+o.id+'\',\'confirm\')">تأكيد</button><button class="btn btn-danger btn-sm" onclick="quickPay(\''+o.id+'\',\'reject\')">رفض</button>':'')+'<a class="btn btn-ghost btn-sm" href="#/admin/order/'+o.id+'">تفاصيل</a></div></td></tr>'}).join('');
   var best=prods.slice().sort(function(a,b){return (b.sold_count||0)-(a.sold_count||0)}).slice(0,5).map(function(p){return '<tr><td data-l="المنتج">'+esc(p.name_ar)+'</td><td data-l="اتباع">'+(p.sold_count||0)+'</td></tr>'}).join('');
   var low=prods.slice().sort(function(a,b){return a.stock_quantity-b.stock_quantity}).slice(0,5).map(function(p){return '<tr><td data-l="المنتج">'+esc(p.name_ar)+'</td><td data-l="المخزون"><b style="color:'+(p.stock_quantity<=5?'var(--err)':'inherit')+'">'+p.stock_quantity+'</b></td></tr>'}).join('');
-  adminShell('#/admin','<h1 style="color:var(--olive);margin-bottom:18px">الرئيسية</h1><div class="statgrid">'
-  +stat('#/admin/orders?pay=review',needReview.length,'طلبات مستنية مراجعة دفع')
-  +stat('#/admin/orders',todayOrders.length,'طلبات النهاردة')
-  +stat('#/admin/orders',fmt(todaySales),'مبيعات النهاردة')
-  +stat('#/admin/stock',outStock.length,'منتجات خلص مخزونها')
-  +stat('#/admin/abandoned',r[3].count||0,'سلات متروكة')
-  +stat('#/admin/reviews',r[2].count||0,'تقييمات مستنية موافقة')
-  +'</div><h3 style="color:var(--olive)">آخر النشاط — آخر 5 طلبات</h3>'+admTable(['رقم الطلب','الاسم','الإجمالي','حالة الدفع','الحالة','الوقت',''],last5||'<tr><td>مفيش طلبات لسه</td></tr>')
-  +'<div class="f2" style="margin-top:20px"><div><h3 style="color:var(--olive)">أفضل 5 منتجات مبيعًا</h3>'+admTable(['المنتج','اتباع'],best)+'</div><div><h3 style="color:var(--olive)">أقل 5 في المخزون</h3>'+admTable(['المنتج','المخزون'],low)+'</div></div>'
+  adminShell('#/admin','<h1>لوحة التحكم</h1><p class="asub">نظرة سريعة على مبيعات وطلبات المتجر</p><div class="statgrid">'
+  +stat('#/admin/orders',ICO.money,fmt0(totalSales),'إجمالي المبيعات')
+  +stat('#/admin/orders',ICO.orders,orders.length,'الطلبات')
+  +stat('#/admin/customers',ICO.people,(r[4].count||0),'العملاء')
+  +stat('#/admin/orders',ICO.trend,fmt0(avgOrder),'متوسط الطلب')
+  +stat('#/admin/products',ICO.box,prods.length,'المنتجات')
+  +stat('#/admin/reviews',ICO.star,(r[2].count||0),'تقييمات بانتظار المراجعة')
+  +'</div><div class="apanel"><div class="apanel-head"><h3>المبيعات — آخر 7 أيام</h3><span>الإجمالي: '+fmt0(weekTotal)+'</span></div><div class="achart" role="img" aria-label="رسم بياني لمبيعات آخر 7 أيام">'+chart+'</div></div>'
+  +'<div class="apanel"><div class="apanel-head"><h3>آخر الطلبات</h3><span>آخر 5 طلبات</span></div>'+(orders.length?admTable(['رقم الطلب','العميل','الإجمالي','طريقة الدفع','الحالة','إجراءات'],last5):'<div class="empty"><b>مفيش طلبات لسه</b></div>')+'</div>'
+  +'<div class="f2"><div class="apanel"><div class="apanel-head"><h3>أفضل 5 منتجات مبيعًا</h3></div>'+admTable(['المنتج','اتباع'],best)+'</div><div class="apanel"><div class="apanel-head"><h3>أقل 5 في المخزون</h3></div>'+admTable(['المنتج','المخزون'],low)+'</div></div>'
   +'<div class="note-red">بيانات البداية (الأسعار وأرقام الدفع وأسعار الشحن) قيم تجريبية من البرومبت — راجعها وعدّلها من اللوحة قبل نشر المتجر.</div>');
 }
 async function adminOrders(q){
@@ -1363,7 +1470,7 @@ async function adminOrders(q){
   var rows=orders.map(function(o){return '<tr><td data-l="رقم الطلب"><a href="#/admin/order/'+o.id+'"><b style="direction:ltr;display:inline-block">'+esc(o.order_number)+'</b></a></td><td data-l="الاسم">'+esc(o.customer_name)+'</td><td data-l="الموبايل"><span style="direction:ltr;display:inline-block">'+esc(o.phone)+'</span></td><td data-l="المحافظة">'+esc(o.governorate)+'</td><td data-l="الإجمالي">'+fmt(o.total)+'</td><td data-l="الدفع"><span class="pill '+(o.payment_status==='paid'?'g':o.payment_status==='rejected'?'r':o.payment_status==='awaiting_review'?'y':'n')+'">'+(PAY_AR[o.payment_status]||o.payment_status)+'</span></td><td data-l="الحالة">'+(STATUS_AR[o.status]||o.status)+'</td><td data-l="التاريخ">'+fmtDate(o.created_at)+'<br><small>'+relTime(o.created_at)+'</small></td><td><a class="btn btn-ghost btn-sm" href="#/admin/order/'+o.id+'">التفاصيل</a>'+(o.payment_status==='awaiting_review'?' <button class="btn btn-olive btn-sm" onclick="quickPay(\''+o.id+'\',\'confirm\')">تأكيد الدفع</button> <button class="btn btn-danger btn-sm" onclick="quickPay(\''+o.id+'\',\'reject\')">رفض الدفع</button>':'')+'</td></tr>'}).join('');
   adminShell(q.pay==='review'?'#/admin/orders?pay=review':q.guest==='1'?'#/admin/orders?guest=1':'#/admin/orders','<h1 style="color:var(--olive)">الطلبات</h1><div class="toolbar"><input style="flex:1;min-width:180px" placeholder="ابحث برقم الطلب أو الموبايل" value="'+esc(q.q||'')+'" onkeydown="if(event.key===\'Enter\')location.hash=\'#/admin/orders?q=\'+encodeURIComponent(this.value)">'
   +'<select onchange="location.hash=\'#/admin/orders\'+(this.value?\'?status=\'+this.value:\'\')"><option value="">كل الحالات</option>'+Object.keys(STATUS_AR).map(function(k){return '<option value="'+k+'"'+(q.status===k?' selected':'')+'>'+STATUS_AR[k]+'</option>'}).join('')+'</select>'
-  +'<a class="btn btn-ghost btn-sm" href="#/admin/orders?pay=review">مستنية مراجعة دفع</a></div>'
+  +'<a class="btn btn-ghost btn-sm" href="#/admin/orders?pay=review">مستنية مراجعة دفع</a><a class="btn btn-ghost btn-sm" href="#/admin/orders?guest=1">طلبات الزوار</a></div>'
   +(orders.length?admTable(['رقم الطلب','الاسم','الموبايل','المحافظة','الإجمالي','الدفع','الحالة','التاريخ','إجراء'],rows):'<div class="empty"><b>مفيش طلبات بالفلتر ده</b></div>'));
 }
 async function quickPay(id,act){
@@ -1459,7 +1566,7 @@ async function adminProducts(q){
   var rows=list.map(function(p){var c=catById(p.category_id)||S.categories.filter(function(x){return x.id===p.category_id})[0];
     return '<tr><td data-l="الترتيب"><div style="display:flex;gap:4px;align-items:center"><button class="btn btn-ghost btn-sm" title="انقل لفوق" onclick="moveProduct(\''+p.id+'\',-1)">↑</button><button class="btn btn-ghost btn-sm" title="انقل لتحت" onclick="moveProduct(\''+p.id+'\',1)">↓</button></div></td><td data-l="المنتج"><b>'+esc(p.name_ar)+'</b><br><small>'+esc(p.size_label||'')+'</small></td><td data-l="SKU"><span style="direction:ltr;display:inline-block">'+esc(p.sku)+'</span></td><td data-l="التصنيف">'+esc(c?c.name_ar:'—')+'</td><td data-l="السعر">'+fmt(p.price)+'</td>'+(stockEnabled()?'<td data-l="المخزون"><input type="number" style="width:90px;min-height:38px" value="'+p.stock_quantity+'" onchange="quickStock(\''+p.id+'\',this.value)"> '+(p.stock_quantity<=5?'<span class="pill r">منخفض</span>':'')+'</td>':'')+'<td data-l="الحالة"><span class="pill '+(p.is_active?'g':'n')+'">'+(p.is_active?'ظاهر':'معطّل')+'</span></td><td><button class="btn btn-olive btn-sm" onclick="editProduct(\''+p.id+'\')">تعديل</button> <button class="btn btn-ghost btn-sm" onclick="toggleProduct(\''+p.id+'\','+(!p.is_active)+')">'+(p.is_active?'تعطيل':'تفعيل')+'</button></td></tr>'}).join('');
   var allCats=(await sb.from('categories').select('*').order('sort_order')).data||[];S.allCats=allCats;
-  adminShell('#/admin/products','<h1 style="color:var(--olive)">المنتجات</h1><p style="color:var(--muted)">رتّب المنتجات بالأسهم ↑ ↓ — الترتيب بيتحفظ في قاعدة البيانات وبيظهر بنفس الشكل في صفحة المتجر.</p><div class="toolbar"><input style="flex:1;min-width:160px" placeholder="ابحث بالاسم أو SKU" value="'+esc(q.q||'')+'" onkeydown="if(event.key===\'Enter\')location.hash=\'#/admin/products?q=\'+encodeURIComponent(this.value)"><select onchange="location.hash=\'#/admin/products\'+(this.value?\'?cat=\'+this.value:\'\')"><option value="">كل التصنيفات</option>'+allCats.map(function(c){return '<option value="'+c.id+'"'+(q.cat===c.id?' selected':'')+'>'+esc(c.name_ar)+'</option>'}).join('')+'</select><button class="btn btn-honey" onclick="editProduct(null)">أضف منتج</button></div>'
+  adminShell('#/admin/products','<h1 style="color:var(--olive)">المنتجات</h1><p style="color:var(--muted)">رتّب المنتجات بالأسهم ↑ ↓ — الترتيب بيتحفظ في قاعدة البيانات وبيظهر بنفس الشكل في صفحة المتجر.</p><div class="toolbar"><input style="flex:1;min-width:160px" placeholder="ابحث بالاسم أو SKU" value="'+esc(q.q||'')+'" onkeydown="if(event.key===\'Enter\')location.hash=\'#/admin/products?q=\'+encodeURIComponent(this.value)"><select onchange="location.hash=\'#/admin/products\'+(this.value?\'?cat=\'+this.value:\'\')"><option value="">كل التصنيفات</option>'+allCats.map(function(c){return '<option value="'+c.id+'"'+(q.cat===c.id?' selected':'')+'>'+esc(c.name_ar)+'</option>'}).join('')+'</select><a class="btn btn-ghost btn-sm" href="#/admin/categories">التصنيفات</a><a class="btn btn-ghost btn-sm" href="#/admin/stock">المخزون</a><button class="btn btn-honey" onclick="editProduct(null)">أضف منتج</button></div>'
   +(list.length?admTable(['الترتيب','المنتج','SKU','التصنيف','السعر'].concat(stockEnabled()?['المخزون']:[]).concat(['الحالة','إجراءات']),rows):'<div class="empty"><b>مفيش منتجات لسه</b></div>'));
 }
 async function moveProduct(id,dir){
@@ -1537,7 +1644,7 @@ async function delProduct(id){confirmBox('حذف المنتج','المنتج ه�
 async function adminCategories(){
   var cats=(await sb.from('categories').select('*').order('sort_order')).data||[];S.allCats=cats;
   var rows=cats.map(function(c){return '<tr><td data-l="التصنيف"><b>'+esc(c.name_ar)+'</b><br><small>'+esc(c.description_ar||'')+'</small></td><td data-l="الترتيب">'+c.sort_order+'</td><td data-l="الحالة"><span class="pill '+(c.is_active?'g':'n')+'">'+(c.is_active?'ظاهر':'معطّل')+'</span></td><td><button class="btn btn-olive btn-sm" onclick="editCategory(\''+c.id+'\')">تعديل</button> <button class="btn btn-ghost btn-sm" onclick="toggleCategory(\''+c.id+'\','+(!c.is_active)+')">'+(c.is_active?'تعطيل':'تفعيل')+'</button> <button class="btn btn-danger btn-sm" onclick="delCategory(\''+c.id+'\')">حذف</button></td></tr>'}).join('');
-  adminShell('#/admin/categories','<h1 style="color:var(--olive)">التصنيفات</h1><button class="btn btn-honey" onclick="editCategory(null)" style="margin-bottom:14px">أضف تصنيف</button>'+admTable(['التصنيف','الترتيب','الحالة','إجراءات'],rows));
+  adminShell('#/admin/categories','<h1 style="color:var(--olive)">التصنيفات</h1><div class="toolbar"><a class="btn btn-ghost btn-sm" href="#/admin/products">المنتجات</a><a class="btn btn-olive btn-sm" href="#/admin/categories">التصنيفات</a><a class="btn btn-ghost btn-sm" href="#/admin/stock">المخزون</a></div><button class="btn btn-honey" onclick="editCategory(null)" style="margin-bottom:14px">أضف تصنيف</button>'+admTable(['التصنيف','الترتيب','الحالة','إجراءات'],rows));
 }
 function editCategory(id){
   var c=id?(S.allCats||[]).filter(function(x){return x.id===id})[0]:{name_ar:'',slug:'',description_ar:'',sort_order:0,is_active:true};
@@ -1554,7 +1661,7 @@ async function adminStock(){
   var list=(await sb.from('products').select('*').order('stock_quantity')).data||[];
   var rows=list.map(function(p){return '<tr><td data-l="المنتج"><b>'+esc(p.name_ar)+'</b> <small>'+esc(p.size_label||'')+'</small></td><td data-l="المخزون"><input type="number" style="width:100px;min-height:38px" value="'+p.stock_quantity+'" onchange="quickStock(\''+p.id+'\',this.value)"> '+(p.stock_quantity<=0?'<span class="pill r">خلص</span>':p.stock_quantity<=5?'<span class="pill r">منخفض</span>':'<span class="pill g">تمام</span>')+'</td><td data-l="اتباع">'+(p.sold_count||0)+'</td></tr>'}).join('');
   var offBanner=stockEnabled()?'':'<div class="msg warn" style="font-size:16px">⚠️ <b>المخزون معطّل حاليًا</b> — كل المنتجات متاحة للطلب في المتجر مهما كان رقم المخزون هنا، وحالة «خلص» مش بتظهر للعملاء والبيع مش بيقف عند صفر. تقدر تفعّله أي وقت من <a href="#/admin/settings?tab=store">الإعدادات ← تبويب المتجر ← تفعيل المخزون</a>.</div>';
-  adminShell('#/admin/stock','<h1 style="color:var(--olive)">المخزون</h1>'+offBanner+'<p style="color:var(--muted)">عدّل الرقم مباشرة وهيتحفظ. البيع بيقف تلقائيًا عند صفر، والتنبيه الأحمر عند 5 أو أقل.</p>'+admTable(['المنتج','المخزون','اتباع'],rows));
+  adminShell('#/admin/stock','<h1 style="color:var(--olive)">المخزون</h1><div class="toolbar"><a class="btn btn-ghost btn-sm" href="#/admin/products">المنتجات</a><a class="btn btn-ghost btn-sm" href="#/admin/categories">التصنيفات</a><a class="btn btn-olive btn-sm" href="#/admin/stock">المخزون</a></div>'+offBanner+'<p style="color:var(--muted)">عدّل الرقم مباشرة وهيتحفظ. البيع بيقف تلقائيًا عند صفر، والتنبيه الأحمر عند 5 أو أقل.</p>'+admTable(['المنتج','المخزون','اتباع'],rows));
 }
 async function adminCustomers(q){
   var list=(await sb.from('customers').select('*').order('created_at',{ascending:false})).data||[];
@@ -1591,7 +1698,7 @@ async function unlinkClaim(claimId,orderId){
 async function adminPosts(){
   var list=(await sb.from('posts').select('*').order('created_at',{ascending:false})).data||[];S.allPosts=list;
   var rows=list.map(function(p){return '<tr><td data-l="المقال"><b>'+esc(p.title_ar)+'</b></td><td data-l="التصنيف">'+esc(p.category||'')+'</td><td data-l="الحالة"><span class="pill '+(p.status==='published'?'g':'n')+'">'+(p.status==='published'?'منشور':'مسودة')+'</span></td><td data-l="التاريخ">'+(p.published_at?fmtDate(p.published_at):'—')+'</td><td><button class="btn btn-olive btn-sm" onclick="editPost(\''+p.id+'\')">تعديل</button> <button class="btn btn-ghost btn-sm" onclick="togglePost(\''+p.id+'\',\''+(p.status==='published'?'draft':'published')+'\')">'+(p.status==='published'?'ارجع لمسودة':'انشر')+'</button></td></tr>'}).join('');
-  adminShell('#/admin/posts','<h1 style="color:var(--olive)">المدونة</h1><button class="btn btn-honey" style="margin-bottom:14px" onclick="editPost(null)">أضف مقال</button>'+admTable(['المقال','التصنيف','الحالة','التاريخ','إجراءات'],rows));
+  adminShell('#/admin/posts','<h1 style="color:var(--olive)">المدونة</h1><div class="toolbar"><a class="btn btn-olive btn-sm" href="#/admin/posts">المدونة</a><a class="btn btn-ghost btn-sm" href="#/admin/faqs">الأسئلة الشائعة</a><a class="btn btn-ghost btn-sm" href="#/admin/messages">رسائل التواصل</a></div><button class="btn btn-honey" style="margin-bottom:14px" onclick="editPost(null)">أضف مقال</button>'+admTable(['المقال','التصنيف','الحالة','التاريخ','إجراءات'],rows));
 }
 async function togglePost(id,st){await sb.from('posts').update({status:st,published_at:st==='published'?new Date().toISOString():null}).eq('id',id);await loadPublic();route()}
 function editPost(id){
@@ -1610,7 +1717,7 @@ async function savePost(id){
 async function adminFaqs(){
   var list=(await sb.from('faqs').select('*').order('sort_order')).data||[];S.allFaqs=list;
   var rows=list.map(function(f){return '<tr><td data-l="السؤال"><b>'+esc(f.question_ar)+'</b><br><small>'+esc(f.answer_ar)+'</small></td><td data-l="الترتيب">'+f.sort_order+'</td><td data-l="الحالة"><span class="pill '+(f.is_active?'g':'n')+'">'+(f.is_active?'ظاهر':'معطّل')+'</span></td><td><button class="btn btn-olive btn-sm" onclick="editFaq(\''+f.id+'\')">تعديل</button> <button class="btn btn-ghost btn-sm" onclick="toggleFaq(\''+f.id+'\','+(!f.is_active)+')">'+(f.is_active?'تعطيل':'تفعيل')+'</button></td></tr>'}).join('');
-  adminShell('#/admin/faqs','<h1 style="color:var(--olive)">الأسئلة الشائعة</h1><button class="btn btn-honey" style="margin-bottom:14px" onclick="editFaq(null)">أضف سؤال</button>'+admTable(['السؤال','الترتيب','الحالة','إجراءات'],rows));
+  adminShell('#/admin/faqs','<h1 style="color:var(--olive)">الأسئلة الشائعة</h1><div class="toolbar"><a class="btn btn-ghost btn-sm" href="#/admin/posts">المدونة</a><a class="btn btn-olive btn-sm" href="#/admin/faqs">الأسئلة الشائعة</a><a class="btn btn-ghost btn-sm" href="#/admin/messages">رسائل التواصل</a></div><button class="btn btn-honey" style="margin-bottom:14px" onclick="editFaq(null)">أضف سؤال</button>'+admTable(['السؤال','الترتيب','الحالة','إجراءات'],rows));
 }
 function editFaq(id){var f=id?(S.allFaqs||[]).filter(function(x){return x.id===id})[0]:{question_ar:'',answer_ar:'',sort_order:0};
   openModal('<h3 style="color:var(--olive)">'+(id?'تعديل سؤال':'سؤال جديد')+'</h3><div class="field"><label>السؤال</label><input id="fqQ" value="'+esc(f.question_ar||'')+'"></div><div class="field"><label>الإجابة</label><textarea id="fqA" rows="3">'+esc(f.answer_ar||'')+'</textarea></div><div class="field"><label>الترتيب</label><input id="fqS" type="number" value="'+(f.sort_order||0)+'"></div><div id="fqErr"></div><button class="btn btn-olive" onclick="saveFaq(\''+(id||'')+'\')">حفظ</button> <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>')}
@@ -1639,13 +1746,13 @@ async function saveReply(id){await sb.from('reviews').update({admin_reply:$('#rr
 async function adminMessages(){
   var list=(await sb.from('contact_messages').select('*').order('created_at',{ascending:false})).data||[];
   var rows=list.map(function(m){return '<tr><td data-l="الاسم"><b>'+esc(m.name||'')+'</b>'+(m.is_read?'':' <span class="pill y">جديدة</span>')+'</td><td data-l="التواصل">'+esc(m.contact||'')+'</td><td data-l="الموضوع">'+esc(m.subject||'')+'</td><td data-l="الرسالة">'+esc(m.message||'')+'</td><td data-l="التاريخ">'+fmtDate(m.created_at)+'</td><td>'+(m.is_read?'':'<button class="btn btn-olive btn-sm" onclick="markRead(\''+m.id+'\')">علّم كمقروء</button>')+'</td></tr>'}).join('');
-  adminShell('#/admin/messages','<h1 style="color:var(--olive)">رسائل التواصل</h1>'+(list.length?admTable(['الاسم','التواصل','الموضوع','الرسالة','التاريخ',''],rows):'<div class="empty"><b>مفيش رسائل لسه</b></div>'));
+  adminShell('#/admin/messages','<h1 style="color:var(--olive)">رسائل التواصل</h1><div class="toolbar"><a class="btn btn-ghost btn-sm" href="#/admin/posts">المدونة</a><a class="btn btn-ghost btn-sm" href="#/admin/faqs">الأسئلة الشائعة</a><a class="btn btn-olive btn-sm" href="#/admin/messages">رسائل التواصل</a></div>'+(list.length?admTable(['الاسم','التواصل','الموضوع','الرسالة','التاريخ',''],rows):'<div class="empty"><b>مفيش رسائل لسه</b></div>'));
 }
 async function markRead(id){await sb.from('contact_messages').update({is_read:true}).eq('id',id);route()}
 async function adminCoupons(){
   var list=(await sb.from('coupons').select('*').order('created_at',{ascending:false})).data||[];S.allCoupons=list;
   var rows=list.map(function(c){return '<tr><td data-l="الكوبون"><b style="direction:ltr;display:inline-block">'+esc(c.code)+'</b></td><td data-l="النوع">'+(c.type==='percent'?'نسبة '+c.value+'%':c.type==='fixed'?'مبلغ ثابت '+fmt(c.value):'شحن مجاني')+'</td><td data-l="حد أدنى">'+fmt(c.min_order_total)+'</td><td data-l="الاستخدام">'+c.used_count+(c.max_uses?' / '+c.max_uses:'')+'</td><td data-l="الحالة"><span class="pill '+(c.is_active?'g':'n')+'">'+(c.is_active?'شغال':'معطّل')+'</span></td><td><button class="btn btn-olive btn-sm" onclick="editCoupon(\''+c.id+'\')">تعديل</button> <button class="btn btn-ghost btn-sm" onclick="toggleCoupon(\''+c.id+'\','+(!c.is_active)+')">'+(c.is_active?'تعطيل':'تفعيل')+'</button></td></tr>'}).join('');
-  adminShell('#/admin/coupons','<h1 style="color:var(--olive)">الكوبونات</h1><button class="btn btn-honey" style="margin-bottom:14px" onclick="editCoupon(null)">أضف كوبون</button>'+admTable(['الكوبون','النوع','حد أدنى','الاستخدام','الحالة','إجراءات'],rows));
+  adminShell('#/admin/coupons','<h1 style="color:var(--olive)">الكوبونات</h1><div class="toolbar"><a class="btn btn-olive btn-sm" href="#/admin/coupons">الكوبونات</a><a class="btn btn-ghost btn-sm" href="#/admin/loyalty">الولاء</a></div><button class="btn btn-honey" style="margin-bottom:14px" onclick="editCoupon(null)">أضف كوبون</button>'+admTable(['الكوبون','النوع','حد أدنى','الاستخدام','الحالة','إجراءات'],rows));
 }
 function editCoupon(id){var c=id?(S.allCoupons||[]).filter(function(x){return x.id===id})[0]:{code:'',type:'percent',value:10,min_order_total:0,max_uses:'',is_active:true,expires_at:''};
   openModal('<h3 style="color:var(--olive)">'+(id?'تعديل كوبون':'كوبون جديد')+'</h3><div class="f2"><div class="field"><label>الكود</label><input id="cuCode" value="'+esc(c.code||'')+'" style="direction:ltr;text-align:left"></div><div class="field"><label>النوع</label><select id="cuType"><option value="percent"'+(c.type==='percent'?' selected':'')+'>نسبة %</option><option value="fixed"'+(c.type==='fixed'?' selected':'')+'>مبلغ ثابت</option><option value="free_shipping"'+(c.type==='free_shipping'?' selected':'')+'>شحن مجاني</option></select></div></div><div class="f3"><div class="field"><label>القيمة</label><input id="cuVal" type="number" step="0.01" value="'+(c.value||0)+'"></div><div class="field"><label>حد أدنى للطلب</label><input id="cuMin" type="number" step="0.01" value="'+(c.min_order_total||0)+'"></div><div class="field"><label>حد أقصى للاستخدام (فاضي = بلا حد)</label><input id="cuMax" type="number" value="'+(c.max_uses||'')+'"></div></div><div class="field"><label>ينتهي في</label><input id="cuExp" type="date" value="'+(c.expires_at?String(c.expires_at).slice(0,10):'')+'"></div><label class="ck" style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" id="cuActive" '+(c.is_active?'checked':'')+' style="width:20px;height:20px;accent-color:var(--olive)"> شغال</label><div id="cuErr"></div><button class="btn btn-olive" onclick="saveCoupon(\''+(id||'')+'\')">حفظ</button> <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>')}
@@ -1655,7 +1762,7 @@ async function saveCoupon(id){var row={code:$('#cuCode').value.trim().toUpperCas
 async function toggleCoupon(id,on){await sb.from('coupons').update({is_active:on}).eq('id',id);await loadPublic();route()}
 async function adminLoyaltyPage(){
   var l=(await sb.from('loyalty_settings').select('*').limit(1)).data;var s=(l||[])[0]||{};
-  adminShell('#/admin/loyalty','<h1 style="color:var(--olive)">إعدادات الولاء</h1><div style="max-width:560px"><label class="ck" style="display:flex;gap:8px;align-items:center;padding:8px 0"><input type="checkbox" id="lyOn" '+(s.is_active?'checked':'')+' style="width:20px;height:20px;accent-color:var(--olive)"> الولاء شغال</label><div class="f3"><div class="field"><label>طلبات مطلوبة</label><input id="lyReq" type="number" value="'+(s.orders_required||5)+'"></div><div class="field"><label>نوع الخصم</label><select id="lyType"><option value="percent"'+(s.discount_type==='percent'?' selected':'')+'>نسبة %</option><option value="fixed"'+(s.discount_type==='fixed'?' selected':'')+'>مبلغ ثابت</option></select></div><div class="field"><label>القيمة</label><input id="lyVal" type="number" step="0.01" value="'+(s.discount_value||10)+'"></div></div><p style="color:var(--muted)">الولاء للعملاء المسجلين بجوجل بس، والطلب بيتحسب مرة واحدة عند «تم تأكيد الدفع» أو «تم التسليم». التغيير بيطبق على الطلبات الجديدة فورًا.</p><button class="btn btn-olive" onclick="saveLoyalty(\''+(s.id||'')+'\')">حفظ</button></div>');
+  adminShell('#/admin/loyalty','<h1 style="color:var(--olive)">إعدادات الولاء</h1><div class="toolbar"><a class="btn btn-ghost btn-sm" href="#/admin/coupons">الكوبونات</a><a class="btn btn-olive btn-sm" href="#/admin/loyalty">الولاء</a></div><div style="max-width:560px"><label class="ck" style="display:flex;gap:8px;align-items:center;padding:8px 0"><input type="checkbox" id="lyOn" '+(s.is_active?'checked':'')+' style="width:20px;height:20px;accent-color:var(--olive)"> الولاء شغال</label><div class="f3"><div class="field"><label>طلبات مطلوبة</label><input id="lyReq" type="number" value="'+(s.orders_required||5)+'"></div><div class="field"><label>نوع الخصم</label><select id="lyType"><option value="percent"'+(s.discount_type==='percent'?' selected':'')+'>نسبة %</option><option value="fixed"'+(s.discount_type==='fixed'?' selected':'')+'>مبلغ ثابت</option></select></div><div class="field"><label>القيمة</label><input id="lyVal" type="number" step="0.01" value="'+(s.discount_value||10)+'"></div></div><p style="color:var(--muted)">الولاء للعملاء المسجلين بجوجل بس، والطلب بيتحسب مرة واحدة عند «تم تأكيد الدفع» أو «تم التسليم». التغيير بيطبق على الطلبات الجديدة فورًا.</p><button class="btn btn-olive" onclick="saveLoyalty(\''+(s.id||'')+'\')">حفظ</button></div>');
 }
 async function saveLoyalty(id){var row={is_active:$('#lyOn').checked,orders_required:parseInt($('#lyReq').value)||5,discount_type:$('#lyType').value,discount_value:Number($('#lyVal').value||10)};
   var r=id?await sb.from('loyalty_settings').update(row).eq('id',id):await sb.from('loyalty_settings').insert(row);
