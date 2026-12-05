@@ -45,27 +45,56 @@ header.site.scrolled{background:rgba(250,246,236,.95);box-shadow:0 8px 28px rgba
 nav.main{display:flex;gap:18px;font-weight:700;font-size:15px}
 nav.main a{color:var(--ink);padding:8px 2px}
 nav.main a:hover{color:var(--olive2)}
-.hsearch{flex:1;max-width:340px;position:relative}
-.hsearch input{border-radius:24px;padding-inline-start:38px}
-.sug{position:absolute;top:calc(100% + 8px);inset-inline:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(43,43,38,.18);overflow:hidden;z-index:90;text-align:right}
-.sug a{display:flex;align-items:center;gap:10px;padding:9px 12px;color:var(--ink)}
+.hsearch{flex:1;max-width:360px;position:relative}
+.hsearch .hs-ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none;z-index:2;transition:color .2s ease}
+.hsearch:focus-within .hs-ic{color:var(--honey-d)}
+.hsearch input{border-radius:999px;height:44px;min-height:44px;padding:8px 16px;padding-inline-start:42px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(210,198,168,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 10px rgba(63,74,42,.06);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;font-size:15px}
+.hsearch input::placeholder{color:#8A877A}
+.hsearch input:focus{outline:none;border-color:var(--honey);background:rgba(255,255,255,.92);box-shadow:0 0 0 3.5px rgba(217,154,43,.20),0 4px 14px rgba(63,74,42,.08)}
+.sug{position:absolute;top:calc(100% + 10px);inset-inline:0;background:rgba(255,253,246,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(226,217,198,.9);border-radius:18px;box-shadow:0 24px 50px rgba(43,43,38,.20),0 4px 14px rgba(43,43,38,.08);overflow:hidden;z-index:95;text-align:right;padding:6px}
+.sug a{display:flex;align-items:center;gap:10px;padding:9px 10px;color:var(--ink);border-radius:12px;transition:background .15s ease}
 .sug a:hover{background:var(--cream2)}
-.sug img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--cream2);flex-shrink:0}
+.sug img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--cream2);flex-shrink:0}
 .sug .snm{flex:1;font-weight:700;font-size:14.5px;line-height:1.45}
 .sug .spr{font-weight:800;color:var(--olive);font-size:14.5px;white-space:nowrap}
-.sug a.sall{display:block;text-align:center;font-weight:800;color:var(--olive);background:var(--cream);padding:11px;border-top:1px solid var(--line)}
+.sug a.sall{display:block;text-align:center;font-weight:800;color:var(--olive);background:var(--cream);padding:11px;border-radius:12px;margin-top:4px;border-top:1px solid var(--line)}
+.sug a.sall:hover{background:var(--cream2);color:var(--honey-d)}
 .sug .snone{padding:14px;text-align:center;color:var(--muted);font-size:14.5px}
 .msearch{display:none;padding-bottom:12px}
-.msearch.open{display:block}
+.msearch.open{display:block;animation:msearchIn .22s ease}
+@keyframes msearchIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .msearch .swrap{position:relative}
-.msearch input{border-radius:24px;padding-inline-start:38px}
+.msearch .hs-ic{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none;z-index:2}
+.msearch:focus-within .hs-ic{color:var(--honey-d)}
+.msearch input{border-radius:999px;height:46px;min-height:46px;padding:8px 16px;padding-inline-start:42px;background:rgba(255,255,255,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(210,198,168,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 10px rgba(63,74,42,.06);font-size:15px}
+.msearch input:focus{outline:none;border-color:var(--honey);background:rgba(255,255,255,.95);box-shadow:0 0 0 3.5px rgba(217,154,43,.20)}
 .searchbtn{display:none}
-.hicons{display:flex;gap:4px;align-items:center;margin-inline-start:auto}
-.iconbtn{position:relative;background:none;border:0;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:21px;color:var(--ink);border-radius:50%}
-.iconbtn:hover{background:var(--cream2)}
-.avatarbtn{position:relative;width:40px;height:40px;min-width:40px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:#fff;font-family:'Cairo';font-weight:800;font-size:17px;border:2px solid var(--honey);text-decoration:none;flex-shrink:0}
+.hicons{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.hbtn,.iconbtn{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);border-radius:50%;background:rgba(255,255,255,.52);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(210,198,168,.9);box-shadow:0 2px 10px rgba(63,74,42,.08),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,background .18s ease;text-decoration:none;flex-shrink:0}
+.hbtn svg,.iconbtn svg{width:20px;height:20px;flex-shrink:0}
+.hbtn:hover,.iconbtn:hover{transform:translateY(-2px);border-color:var(--honey);color:var(--honey-d);background:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(184,123,28,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+.hbtn:active,.iconbtn:active{transform:translateY(0)}
+.hbtn:focus-visible,.iconbtn:focus-visible,.avatarbtn:focus-visible{outline:2.5px solid var(--honey);outline-offset:2px}
+.profile-wrap{position:relative;flex-shrink:0}
+.avatarbtn{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;overflow:visible;display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:#fff;font-family:'Cairo';font-weight:800;font-size:17px;border:2px solid var(--honey);text-decoration:none;flex-shrink:0;box-shadow:0 2px 10px rgba(63,74,42,.16);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.avatarbtn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(184,123,28,.22)}
+.avatarbtn .av-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .avatarbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:var(--cream2)}
-.badge{position:absolute;top:2px;inset-inline-start:2px;background:var(--honey);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.profile-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;width:224px;background:rgba(255,253,246,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(226,217,198,.95);border-radius:16px;box-shadow:0 24px 50px rgba(43,43,38,.20),0 4px 14px rgba(43,43,38,.08);padding:6px;z-index:96;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.profile-menu.open{opacity:1;visibility:visible;transform:none}
+.profile-menu .pm-head{padding:10px 12px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.profile-menu .pm-head b{display:block;font-family:'Cairo';font-size:15px;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-menu .pm-head small{display:block;color:var(--muted);font-size:12.5px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-menu a,.profile-menu button.pm-item{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;border-radius:11px;color:var(--ink);font-weight:700;font-size:14.5px;background:none;border:0;min-height:42px;text-align:right;transition:background .15s ease,color .15s ease}
+.profile-menu a svg,.profile-menu button.pm-item svg{width:17px;height:17px;color:var(--muted);flex-shrink:0}
+.profile-menu a:hover,.profile-menu button.pm-item:hover{background:var(--cream2);color:var(--olive)}
+.profile-menu a:hover svg,.profile-menu button.pm-item:hover svg{color:var(--honey-d)}
+.profile-menu .pm-logout{color:var(--err);border-top:1px solid var(--line);border-radius:0 0 11px 11px;margin-top:4px}
+.profile-menu .pm-logout svg{color:var(--err)}
+.profile-menu .pm-logout:hover{background:#F9E7E5;color:var(--err)}
+.badge{position:absolute;top:-4px;inset-inline-end:-4px;background:linear-gradient(135deg,#E5A93C,var(--honey));color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--cream);box-shadow:0 3px 8px rgba(184,123,28,.35);line-height:1;z-index:3}
+.badge.pop{animation:badgePop .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes badgePop{0%{transform:scale(.5)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
 .burger{display:none}
 .hero{position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden;background:var(--olive)}
 .hero .hbg{position:absolute;inset:0}
@@ -198,6 +227,7 @@ article.post p{margin:0 0 16px;font-size:17px}
 .aside a{display:block;color:#E9E4D2;padding:9px 10px;border-radius:9px;font-size:14.5px;font-weight:600}
 .aside a:hover{background:rgba(255,255,255,.1)}
 .aside a.on{background:var(--honey);color:#fff}
+.aside .iconbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:none;font-size:19px}
 .amain{padding:24px;background:var(--cream);min-width:0}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:block;color:var(--ink)}
@@ -241,6 +271,12 @@ main{animation:pagein .35s ease}
   nav.main{display:none}.burger{display:inline-flex}
   .hsearch{display:none}
   .searchbtn{display:inline-flex}
+  .hbtn,.iconbtn{width:40px;height:40px;min-width:40px;min-height:40px}
+  .hbtn svg,.iconbtn svg{width:19px;height:19px}
+  .avatarbtn{width:40px;height:40px;min-width:40px;min-height:40px;font-size:15px}
+  .hicons{gap:6px}
+  .hbar{gap:10px}
+  .badge{min-width:19px;height:19px;font-size:10.5px;top:-3px;inset-inline-end:-3px}
   .hero{min-height:78vh}
   .hero .hcontent{padding-top:52px;padding-bottom:52px}
   .trust{grid-template-columns:repeat(2,1fr)}
@@ -261,7 +297,7 @@ main{animation:pagein .35s ease}
   table.adm td{border:0;padding:6px 12px}
   table.adm td::before{content:attr(data-l);font-weight:800;color:var(--muted);display:block;font-size:12px}
 }
-@media(max-width:480px){ .g-cats{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr} .hero .row .btn{flex:1} .hero{min-height:72vh} .hero p{font-size:17px} }
+@media(max-width:480px){ .g-cats{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr} .hero .row .btn{flex:1} .hero{min-height:72vh} .hero p{font-size:17px} .logo{font-size:23px} .hbar{gap:8px} .hicons{gap:5px} .profile-menu{width:208px} }
 </style>
 </head>
 <body>
@@ -368,7 +404,7 @@ async function refreshAuth(){
       }
     }
   }
-  updateCartBadge();
+  updateCartBadge();updateWishBadge();
 }
 /* ---------- السلة والمفضلة (ذاكرة الجلسة) ---------- */
 function cartCount(){return S.cart.reduce(function(a,i){return a+i.qty},0)}
@@ -376,7 +412,10 @@ function cartSubtotal(){return S.cart.reduce(function(a,i){var p=prodById(i.id);
 function prodById(id){return S.products.filter(function(p){return p.id===id})[0] || S.allProducts && S.allProducts.filter(function(p){return p.id===id})[0]}
 function prodBySlug(slug){return S.products.filter(function(p){return p.slug===slug})[0]}
 function catById(id){return S.categories.filter(function(c){return c.id===id})[0]}
-function updateCartBadge(){$$('.cartCount').forEach(function(e){e.textContent=cartCount();e.style.display=cartCount()?'flex':'none'})}
+var _prevCartCount=-1,_prevWishCount=-1;
+function _badgePop(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');setTimeout(function(){e.classList.remove('pop')},420)}
+function updateCartBadge(){var n=cartCount();$$('.cartCount').forEach(function(e){e.textContent=n;e.style.display=n?'flex':'none';if(n&&_prevCartCount>=0&&n!==_prevCartCount)_badgePop(e)});_prevCartCount=n}
+function updateWishBadge(){var n=S.wish.length;$$('.wishCount').forEach(function(e){e.textContent=n;e.style.display=n?'flex':'none';if(n&&_prevWishCount>=0&&n!==_prevWishCount)_badgePop(e)});_prevWishCount=n}
 function addToCart(id,qty){qty=qty||1;var p=prodById(id);if(!p)return;var se=stockEnabled();if(se&&p.stock_quantity<=0){toast('المنتج ده خلص حاليًا');return}
   var ex=S.cart.filter(function(i){return i.id===id})[0];
   if(ex)ex.qty=se?Math.min(p.stock_quantity,ex.qty+qty):ex.qty+qty;else S.cart.push({id:id,qty:se?Math.min(p.stock_quantity,qty):qty});
@@ -387,7 +426,8 @@ async function toggleWish(id,btn){
     if(on){await sb.from('wishlist').delete().eq('customer_id',S.customer.id).eq('product_id',id);S.wish=S.wish.filter(function(x){return x!==id})}
     else{await sb.from('wishlist').insert({customer_id:S.customer.id,product_id:id});S.wish.push(id)}
   } else { if(on)S.wish=S.wish.filter(function(x){return x!==id}); else S.wish.push(id); }
-  if(btn)btn.classList.toggle('on',!on);
+  if(btn){btn.classList.toggle('on',!on);btn.textContent=!on?'♥':'♡'}
+  updateWishBadge();
   toast(!on?'اتضاف للمفضلة':'اتشال من المفضلة');
 }
 /* خصومات: كوبون أو ولاء — الأكبر بس */
@@ -410,6 +450,16 @@ function freeShipInfo(subAfterDisc){
   return{enabled:en,threshold:th,free:en&&subAfterDisc>=th,remaining:Math.max(0,th-subAfterDisc)};
 }
 /* ---------- التخطيط العام ---------- */
+var IC={
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 8.3L12 13l8.7-4.7"/><path d="M12 13v9"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>'
+};
 function headerHTML(){
   var top=set('top_bar_text')||set('announcement_text')||'توصيل لكل محافظات مصر • دفع عند الاستلام أو تحويل على المحفظة • شحن مجاني فوق 500 ج.م';
   var accountBtn;
@@ -418,24 +468,43 @@ function headerHTML(){
     var avatarUrl=md.avatar_url||md.picture||'';
     var displayName=md.full_name||md.name||(S.customer&&S.customer.name)||S.user.email||'';
     var initial=displayName?String(displayName).trim().charAt(0).toUpperCase():'؟';
-    accountBtn='<a class="avatarbtn" href="#/account" title="حسابي" aria-label="حسابي"><span aria-hidden="true">'+esc(initial)+'</span>'+(avatarUrl?'<img src="'+esc(avatarUrl)+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'')+'</a>';
+    accountBtn='<div class="profile-wrap">'
+    +'<button type="button" class="avatarbtn" onclick="toggleProfileMenu(event)" aria-haspopup="true" aria-expanded="false" id="profileBtn" title="حسابي" aria-label="حسابي"><span class="av-face"><span aria-hidden="true">'+esc(initial)+'</span>'+(avatarUrl?'<img src="'+esc(avatarUrl)+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'')+'</span></button>'
+    +'<div class="profile-menu" id="profileMenu" role="menu">'
+    +'<div class="pm-head"><b>'+esc(displayName)+'</b>'+(S.user.email?'<small>'+esc(S.user.email)+'</small>':'')+'</div>'
+    +'<a href="#/account" role="menuitem">'+IC.user+'حسابي</a>'
+    +'<a href="#/account/orders" role="menuitem">'+IC.box+'طلباتي</a>'
+    +'<a href="#/account/wishlist" role="menuitem">'+IC.heart+'المفضلة</a>'
+    +'<a href="#/track" role="menuitem">'+IC.pin+'تتبّع طلب</a>'
+    +'<button type="button" class="pm-item pm-logout" role="menuitem" onclick="doLogout()">'+IC.out+'تسجيل الخروج</button>'
+    +'</div></div>';
   } else {
-    accountBtn='<a class="iconbtn" href="#/login" title="تسجيل الدخول" aria-label="تسجيل الدخول">👤</a>';
+    accountBtn='<a class="hbtn" href="#/login" title="تسجيل الدخول" aria-label="تسجيل الدخول">'+IC.user+'</a>';
   }
   return '<div class="topbar">'+esc(top)+'</div>'
   +'<header class="site" id="siteHeader"><div class="wrap hbar">'
-  +'<button class="iconbtn burger" onclick="toggleMenu()" aria-label="القائمة">☰</button>'
+  +'<button class="hbtn burger" onclick="toggleMenu()" aria-label="القائمة">'+IC.menu+'</button>'
   +'<a class="logo" href="#/" title="الرئيسية" aria-label="Nutbee — الرئيسية">Nut<span>bee</span></a>'
   +'<nav class="main" id="mainNav"><a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/" onclick="scrollToCats()">الأقسام</a><a href="#/blog">المدونة</a><a href="#/contact">تواصل</a></nav>'
-  +'<div class="hsearch"><input id="hSearch" type="search" placeholder="دوّر على منتج…" aria-label="بحث" autocomplete="off" oninput="liveSearch(this,\'dSug\')" onfocus="liveSearch(this,\'dSug\')" onkeydown="searchKeys(event,this,\'dSug\')"><div class="sug" id="dSug" style="display:none"></div></div>'
+  +'<div class="hsearch"><span class="hs-ic">'+IC.search+'</span><input id="hSearch" type="search" placeholder="دوّر على منتج…" aria-label="بحث" autocomplete="off" oninput="liveSearch(this,\'dSug\')" onfocus="liveSearch(this,\'dSug\')" onkeydown="searchKeys(event,this,\'dSug\')"><div class="sug" id="dSug" style="display:none"></div></div>'
   +'<div class="hicons">'
-  +'<button class="iconbtn searchbtn" onclick="toggleMSearch()" aria-label="بحث">🔍</button>'
+  +'<button class="hbtn searchbtn" onclick="toggleMSearch()" aria-label="بحث" title="بحث">'+IC.search+'</button>'
   + accountBtn
-  +'<a class="iconbtn" href="#/account/wishlist" title="المفضلة" aria-label="المفضلة">♡</a>'
-  +'<button class="iconbtn" onclick="openCart()" aria-label="السلة">🛒<span class="badge cartCount" style="display:none">0</span></button>'
+  +'<a class="hbtn" href="#/account/wishlist" title="المفضلة" aria-label="المفضلة">'+IC.heart+'<span class="badge wishCount" style="display:none">0</span></a>'
+  +'<button class="hbtn" onclick="openCart()" aria-label="السلة" title="السلة">'+IC.bag+'<span class="badge cartCount" style="display:none">0</span></button>'
   +'</div></div>'
-  +'<div class="wrap msearch" id="mSearchBar"><div class="swrap"><input id="mSearch" type="search" placeholder="دوّر على منتج…" aria-label="بحث" autocomplete="off" oninput="liveSearch(this,\'mSug\')" onkeydown="searchKeys(event,this,\'mSug\')"><div class="sug" id="mSug" style="display:none"></div></div></div>'
+  +'<div class="wrap msearch" id="mSearchBar"><div class="swrap"><span class="hs-ic">'+IC.search+'</span><input id="mSearch" type="search" placeholder="دوّر على منتج…" aria-label="بحث" autocomplete="off" oninput="liveSearch(this,\'mSug\')" onfocus="liveSearch(this,\'mSug\')" onkeydown="searchKeys(event,this,\'mSug\')"><div class="sug" id="mSug" style="display:none"></div></div></div>'
   +'</header>';
+}
+function toggleProfileMenu(ev){
+  if(ev)ev.stopPropagation();
+  var m=document.getElementById('profileMenu');if(!m)return;
+  var open=m.classList.toggle('open');
+  var b=document.getElementById('profileBtn');if(b)b.setAttribute('aria-expanded',open?'true':'false');
+}
+function closeProfileMenu(){
+  var m=document.getElementById('profileMenu');if(m)m.classList.remove('open');
+  var b=document.getElementById('profileBtn');if(b)b.setAttribute('aria-expanded','false');
 }
 function footerHTML(){
   var cats=S.categories.map(function(c){return '<a href="#/shop?cat='+esc(c.slug)+'">'+esc(c.name_ar)+'</a>'}).join('');
@@ -446,7 +515,7 @@ function footerHTML(){
   +'<div><h4>التواصل</h4><a href="'+waLink('عندي سؤال عن منتجات Nutbee')+'" target="_blank" rel="noopener">واتساب: '+esc(set('whatsapp_number')||'201553188286')+'+</a><a href="mailto:'+esc(set('store_email')||'info@nutbee.eg')+'">'+esc(set('store_email')||'info@nutbee.eg')+'</a><p style="font-size:14.5px">مواعيد العمل: السبت للخميس، 10 صباحًا لـ8 مساءً</p></div>'
   +'</div><div class="fbot">© 2026 Nutbee — كل الحقوق محفوظة</div></div></footer>';
 }
-function page(html){$('#app').innerHTML=headerHTML()+ '<main>'+html+'</main>'+footerHTML();updateCartBadge();window.scrollTo(0,0);bindHeaderScroll();initReveal()}
+function page(html){$('#app').innerHTML=headerHTML()+ '<main>'+html+'</main>'+footerHTML();updateCartBadge();updateWishBadge();window.scrollTo(0,0);bindHeaderScroll();initReveal()}
 function toggleMenu(){var n=$('#mainNav');if(n.style.display==='flex'){n.style.display=''}else{n.style.cssText='display:flex;position:absolute;top:100%;right:0;left:0;background:var(--cream);flex-direction:column;padding:12px 16px;border-bottom:1px solid var(--line)'}}
 function goSearch(q){if(q&&q.trim().length>=1)location.hash='#/shop?q='+encodeURIComponent(q.trim())}
 function scrollToCats(){setTimeout(function(){var e=document.getElementById('homeCats');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)}
@@ -485,7 +554,10 @@ document.addEventListener('click',function(e){
   if(e.target.closest&&!e.target.closest('.hsearch')&&!e.target.closest('.swrap')){
     var boxes=document.querySelectorAll('.sug');for(var i=0;i<boxes.length;i++)boxes[i].style.display='none';
   }
+  if(e.target.closest&&!e.target.closest('.profile-wrap'))closeProfileMenu();
+  else if(e.target.closest&&e.target.closest('.profile-menu a'))closeProfileMenu();
 });
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeProfileMenu()});
 /* ---------- ظهور تدريجي عند النزول ---------- */
 var _revealObs=null;
 function initReveal(){
