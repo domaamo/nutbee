@@ -263,20 +263,53 @@ table.nut td,table.nut th{padding:10px 14px;border-bottom:1px solid var(--line);
 .postcard .ph{aspect-ratio:16/9;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-family:'Cairo';font-weight:800;color:var(--olive);border-radius:12px 12px 0 0;padding:14px;text-align:center}
 article.post{max-width:760px;margin:0 auto}
 article.post p{margin:0 0 16px;font-size:17px}
-/* admin */
-.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.aside{background:var(--olive);color:#E9E4D2;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
-.aside h3{color:#fff;font-size:19px;margin-bottom:4px}
-.aside .grp{font-size:12.5px;color:#B9BEA3;margin:18px 8px 6px;font-weight:800}
-.aside a{display:block;color:#E9E4D2;padding:9px 10px;border-radius:9px;font-size:14.5px;font-weight:600}
-.aside a:hover{background:rgba(255,255,255,.1)}
-.aside a.on{background:var(--honey);color:#fff}
-.aside .iconbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:none;font-size:19px}
+/* admin — نظام ألوان لوحة التحكم: الوضع الفاتح «نضيف» هو الأساسي، والوضع الداكن «فاخر» بيتفعّل بـ body.adm-dark. المتغيرات معرّفة على .admin-shell بس عشان واجهة المتجر متتأثرش أبدًا */
+.admin-shell{
+  --cream:#F7F6F1; --cream2:#F2F0E8; --card:#FFFFFF; --line:#E7E3D5;
+  --ink:#23281D; --muted:#71755F; --olive:#5C6B34; --olive2:#47552A;
+  --honey:#D99A2B; --honey-d:#B87B1C; --ok:#3E7D2C; --err:#B23C2A;
+  --shadow:0 4px 18px rgba(70,72,40,.07);
+  --a-side:#FFFFFF; --a-input:#F4F2EA; --a-on-ink:#FFFFFF;
+  display:grid;grid-template-columns:250px 1fr;min-height:100vh;background:var(--cream);color:var(--ink);
+}
+body.adm-dark .admin-shell{
+  --cream:#14160F; --cream2:#262A20; --card:#1E211A; --line:rgba(233,226,200,.13);
+  --ink:#F2EFE2; --muted:#A3A892; --olive:#D9A83F; --olive2:#E9BC5C;
+  --honey:#D9A83F; --honey-d:#E9BC5C; --ok:#7FC96B; --err:#E07A6A;
+  --shadow:0 10px 26px rgba(0,0,0,.35);
+  --a-side:#101208; --a-input:#171A12; --a-on-ink:#1A1503;
+}
+.admin-shell input,.admin-shell select,.admin-shell textarea{background:var(--a-input);color:var(--ink);border-color:var(--line)}
+.aside{background:var(--a-side);color:var(--ink);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;border-inline-end:1px solid var(--line)}
+.aside h3{color:var(--ink);font-size:19px;margin-bottom:4px}
+.aside .grp{font-size:12.5px;color:var(--muted);margin:18px 8px 6px;font-weight:800}
+.aside a{display:block;color:var(--muted);padding:9px 10px;border-radius:9px;font-size:14.5px;font-weight:700;transition:background .15s,color .15s}
+.aside a:hover{background:var(--cream2);color:var(--ink)}
+.aside a.on{background:var(--olive);color:var(--a-on-ink)}
+.aside .iconbtn{background:var(--cream2);border-color:var(--line);color:var(--ink);box-shadow:none;font-size:19px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.abar{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.abar .abar-burger{display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+.atheme{margin-inline-start:auto;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;font-size:14.5px;min-height:44px;box-shadow:var(--shadow);transition:border-color .15s,color .15s}
+.atheme:hover{border-color:var(--honey);color:var(--honey-d)}
+.atheme svg{width:19px;height:19px;flex:none}
+@media(max-width:900px){.abar .abar-burger{display:inline-flex}}
 .amain{padding:24px;background:var(--cream);min-width:0}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:block;color:var(--ink)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:block;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover{transform:translateY(-2px)}
 .stat b{font-size:30px;font-family:'Cairo';color:var(--olive);display:block}
-table.adm{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+body.adm-dark .admin-shell .btn-honey{color:#1A1503}
+body.adm-dark .admin-shell .pill.g,body.adm-dark .modal .pill.g{background:rgba(127,201,107,.15);color:#7FC96B}
+body.adm-dark .admin-shell .pill.y,body.adm-dark .modal .pill.y{background:rgba(232,184,75,.15);color:#E8B84B}
+body.adm-dark .admin-shell .pill.r,body.adm-dark .modal .pill.r{background:rgba(224,122,106,.15);color:#E07A6A}
+body.adm-dark .admin-shell .msg.ok,body.adm-dark .modal .msg.ok{background:rgba(127,201,107,.13)}
+body.adm-dark .admin-shell .msg.err,body.adm-dark .modal .msg.err{background:rgba(224,122,106,.13)}
+body.adm-dark .admin-shell .msg.warn,body.adm-dark .modal .msg.warn{background:rgba(232,184,75,.13)}
+body.adm-dark .admin-shell .note-red,body.adm-dark .modal .note-red{background:rgba(224,122,106,.13)}
+body.adm-dark .modal .box{background:#1E211A;color:#F2EFE2;--cream2:#262A20;--card:#262A20;--line:rgba(233,226,200,.16);--ink:#F2EFE2;--muted:#A3A892;--olive:#D9A83F;--olive2:#E9BC5C;--ok:#7FC96B;--err:#E07A6A}
+body.adm-dark .modal input,body.adm-dark .modal select,body.adm-dark .modal textarea{background:#171A12;color:#F2EFE2;border-color:rgba(233,226,200,.16)}
+body.adm-dark .modal .btn-olive,body.adm-dark .modal .btn-honey{color:#1A1503}
+table.adm{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
 table.adm th{background:var(--cream2);font-family:'Cairo';padding:11px 12px;text-align:right}
 table.adm td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
 .pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:800}
@@ -656,7 +689,7 @@ function footerHTML(){
   +'<div><h4>التواصل</h4><a href="'+waLink('عندي سؤال عن منتجات Nutbee')+'" target="_blank" rel="noopener">واتساب: '+esc(set('whatsapp_number')||'201553188286')+'+</a><a href="mailto:'+esc(set('store_email')||'info@nutbee.eg')+'">'+esc(set('store_email')||'info@nutbee.eg')+'</a><p style="font-size:14.5px">مواعيد العمل: السبت للخميس، 10 صباحًا لـ8 مساءً</p></div>'
   +'</div><div class="fbot">© 2026 Nutbee — كل الحقوق محفوظة</div></div></footer>';
 }
-function page(html){$('#app').innerHTML=headerHTML()+ '<main>'+html+'</main>'+footerHTML();updateCartBadge();updateWishBadge();window.scrollTo(0,0);bindHeaderScroll();initReveal()}
+function page(html){document.body.classList.remove('adm-dark');$('#app').innerHTML=headerHTML()+ '<main>'+html+'</main>'+footerHTML();updateCartBadge();updateWishBadge();window.scrollTo(0,0);bindHeaderScroll();initReveal()}
 function toggleMenu(){var n=$('#mainNav');if(n.style.display==='flex'){n.style.display=''}else{n.style.cssText='display:flex;position:absolute;top:100%;right:0;left:0;background:var(--cream);flex-direction:column;padding:12px 16px;border-bottom:1px solid var(--line)'}}
 function goSearch(q){if(q&&q.trim().length>=1)location.hash='#/shop?q='+encodeURIComponent(q.trim())}
 function scrollToCats(){setTimeout(function(){var e=document.getElementById('homeCats');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)}
@@ -1222,6 +1255,19 @@ function confirmBox(title,body,okLabel,danger,onOk){
   openModal('<h3 style="color:var(--olive)">'+title+'</h3><div style="margin:12px 0">'+body+'</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn '+(danger?'btn-danger':'btn-olive')+'" onclick="closeModal();window._confirmFn&&window._confirmFn()">'+okLabel+'</button><button class="btn btn-ghost" onclick="closeModal()">إلغاء</button></div>');
 }
 /* ---------- لوحة التحكم ---------- */
+/* مظهر لوحة التحكم: فاتح نضيف (أساسي) / داكن فاخر — الاختيار بيتحفظ في localStorage وبيتطبق على الأدمن بس */
+var ADM_THEME_KEY='nutbee_adm_theme';
+function admTheme(){try{return localStorage.getItem(ADM_THEME_KEY)==='dark'?'dark':'light'}catch(e){return 'light'}}
+var ADM_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var ADM_MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function applyAdmTheme(){
+  var dark=admTheme()==='dark';
+  document.body.classList.toggle('adm-dark',dark);
+  var b=document.getElementById('admThemeBtn');
+  if(b)b.innerHTML=(dark?ADM_SUN:ADM_MOON)+'<span>'+(dark?'الوضع الفاتح':'الوضع الداكن')+'</span>';
+}
+function setAdmTheme(t){try{localStorage.setItem(ADM_THEME_KEY,t==='dark'?'dark':'light')}catch(e){}applyAdmTheme()}
+function toggleAdmTheme(){setAdmTheme(admTheme()==='dark'?'light':'dark')}
 function adminLoginPage(){
   page('<div class="wrap" style="padding:48px 16px;max-width:440px"><h1 style="color:var(--olive);text-align:center">لوحة تحكم Nutbee</h1><p style="text-align:center;color:var(--muted)">دخول الأدمن بالإيميل وكلمة السر.</p><div id="alErr"></div>'
   +'<div class="field"><label>الإيميل</label><input id="alEmail" type="email" style="direction:ltr;text-align:left"></div>'
@@ -1239,7 +1285,7 @@ async function adminLogin(){
 var A={data:{}};
 function asideHTML(cur){
   function L(href,label){return '<a href="'+href+'" class="'+(cur===href?'on':'')+'">'+label+'</a>'}
-  return '<button class="iconbtn" style="color:#fff" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\')">☰</button><h3>Nutbee — الإدارة</h3>'
+  return '<button class="iconbtn" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\')">☰</button><h3>Nutbee — الإدارة</h3>'
   +L('#/admin','الرئيسية')
   +'<div class="grp">الطلبات</div>'+L('#/admin/orders','كل الطلبات')+L('#/admin/orders?pay=review','مستنية مراجعة دفع')+L('#/admin/orders?guest=1','طلبات الزوار')
   +'<div class="grp">المنتجات</div>'+L('#/admin/products','المنتجات')+L('#/admin/categories','التصنيفات')+L('#/admin/stock','المخزون')
@@ -1250,7 +1296,8 @@ function asideHTML(cur){
   +'<div style="margin-top:20px"><a href="#/">← عرض المتجر</a><a href="#" onclick="doLogout();return false">تسجيل الخروج</a></div>';
 }
 function adminShell(cur,body){
-  document.getElementById('app').innerHTML='<div class="admin-shell"><aside class="aside">'+asideHTML(cur)+'</aside><div class="amain">'+body+'</div></div>';
+  document.getElementById('app').innerHTML='<div class="admin-shell"><aside class="aside">'+asideHTML(cur)+'</aside><div class="amain"><div class="abar"><button class="iconbtn abar-burger" aria-label="فتح القائمة" onclick="document.querySelector(\'.aside\').classList.toggle(\'open\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="atheme" id="admThemeBtn" onclick="toggleAdmTheme()" aria-label="تبديل الوضع الفاتح والداكن"></button></div>'+body+'</div></div>';
+  applyAdmTheme();
   window.scrollTo(0,0);
 }
 function admTable(cols,rows){
@@ -1623,11 +1670,18 @@ async function adminAbandoned(){
 async function abAct(id,st){await sb.from('abandoned_carts').update({status:st,contacted_at:st==='contacted'?new Date().toISOString():undefined}).eq('id',id);route()}
 async function adminSettings(tab){
   var all=(await sb.from('settings').select('*')).data||[];var st={};all.forEach(function(x){st[x.key]=x.value});S.allSettings=st;
-  var tabs=[['store','المتجر'],['shipping','الشحن'],['payment','الدفع'],['loyalty','الولاء'],['reviews','التقييمات'],['telegram','تليجرام'],['abandoned','السلات المتروكة'],['security','الأمان'],['seed','بيانات البداية']];
+  var tabs=[['store','المتجر'],['appearance','المظهر'],['shipping','الشحن'],['payment','الدفع'],['loyalty','الولاء'],['reviews','التقييمات'],['telegram','تليجرام'],['abandoned','السلات المتروكة'],['security','الأمان'],['seed','بيانات البداية']];
   var nav='<div class="toolbar">'+tabs.map(function(t){return '<a class="btn btn-sm '+(tab===t[0]?'btn-olive':'btn-ghost')+'" href="#/admin/settings?tab='+t[0]+'">'+t[1]+'</a>'}).join('')+'</div>';
   var body='';
   if(tab==='store'){
-    body='<div class="field"><label>اسم المتجر</label><input id="st-store_name" value="'+esc(st.store_name||'Nutbee')+'"></div><div class="field"><label>رقم واتساب المتجر (بصيغة دولية)</label><input id="st-whatsapp_number" value="'+esc(st.whatsapp_number||'')+'" style="direction:ltr;text-align:left"></div><div class="field"><label>إيميل المتجر للعرض</label><input id="st-store_email" value="'+esc(st.store_email||'')+'" style="direction:ltr;text-align:left"></div><div class="field"><label>نص الشريط العلوي</label><input id="st-top_bar_text" value="'+esc(st.top_bar_text||'')+'"></div><div class="field"><label>إعلان إغلاق مؤقت (فاضي = المتجر مفتوح)</label><input id="st-closure_message" value="'+esc(st.closure_message||'')+'"></div><label class="ck" style="display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin-bottom:14px"><input type="checkbox" id="st-stock_enabled" '+(st.stock_enabled!=='false'?'checked':'')+' style="width:22px;height:22px;min-height:22px;accent-color:var(--olive);flex-shrink:0;margin-top:2px"><span><b>تفعيل المخزون</b><br><small style="color:var(--muted);font-weight:400">لما يكون مفعّل: المنتج اللي مخزونه يخلص بيظهر «غير متوفر» ومبيتضافش للسلة، والطلب بيتمنع لو المخزون مش مكفي. لما يكون معطّل: كل المنتجات متاحة للطلب في المتجر مهما كان رقم المخزون، وحالة «خلص» مش بتظهر.</small></span></label><button class="btn btn-olive" onclick="saveSettings([\'store_name\',\'store_whatsapp\',\'store_email\',\'announcement_text\',\'closure_notice\',\'stock_enabled\'])">حفظ</button>';
+    body='<div class="field"><label>اسم المتجر</label><input id="st-store_name" value="'+esc(st.store_name||'Nutbee')+'"></div><div class="field"><label>رقم واتساب المتجر (بصيغة دولية)</label><input id="st-whatsapp_number" value="'+esc(st.whatsapp_number||'')+'" style="direction:ltr;text-align:left"></div><div class="field"><label>إيميل المتجر للعرض</label><input id="st-store_email" value="'+esc(st.store_email||'')+'" style="direction:ltr;text-align:left"></div><div class="field"><label>نص الشريط العلوي</label><input id="st-top_bar_text" value="'+esc(st.top_bar_text||'')+'"></div><div class="field"><label>إعلان إغلاق مؤقت (فاضي = المتجر مفتوح)</label><input id="st-closure_message" value="'+esc(st.closure_message||'')+'"></div><label class="ck" style="display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;margin-bottom:14px"><input type="checkbox" id="st-stock_enabled" '+(st.stock_enabled!=='false'?'checked':'')+' style="width:22px;height:22px;min-height:22px;accent-color:var(--olive);flex-shrink:0;margin-top:2px"><span><b>تفعيل المخزون</b><br><small style="color:var(--muted);font-weight:400">لما يكون مفعّل: المنتج اللي مخزونه يخلص بيظهر «غير متوفر» ومبيتضافش للسلة، والطلب بيتمنع لو المخزون مش مكفي. لما يكون معطّل: كل المنتجات متاحة للطلب في المتجر مهما كان رقم المخزون، وحالة «خلص» مش بتظهر.</small></span></label><button class="btn btn-olive" onclick="saveSettings([\'store_name\',\'store_whatsapp\',\'store_email\',\'announcement_text\',\'closure_notice\',\'stock_enabled\'])">حفظ</button>';
+  }
+  if(tab==='appearance'){
+    var th=admTheme();
+    body='<p style="color:var(--muted);margin-bottom:16px">شكل لوحة التحكم على الجهاز ده — الاختيار بيتحفظ وبيتطبق على كل صفحات الأدمن، والوضع الفاتح هو الأساسي. تقدر تبدّل بسرعة كمان من زر الشمس/القمر في الشريط العلوي للوحة.</p><div class="f2">'
+    +'<button type="button" onclick="setAdmTheme(\'light\');route()" style="text-align:right;background:var(--card);border:2px solid '+(th==='light'?'var(--honey)':'var(--line)')+';border-radius:14px;padding:18px;cursor:pointer;color:var(--ink);font-family:inherit"><span style="display:flex;gap:6px;margin-bottom:12px"><i style="flex:1;height:34px;border-radius:8px;background:#F7F6F1;border:1px solid #E7E3D5"></i><i style="flex:1;height:34px;border-radius:8px;background:#FFFFFF;border:1px solid #E7E3D5"></i><i style="flex:1;height:34px;border-radius:8px;background:#5C6B34"></i></span><b style="font-family:Cairo;font-size:17px">فاتح نضيف</b><br><small style="color:var(--muted);font-size:14px">خلفية فاتحة وكروت بيضاء بظل خفيف ولمسات زيتونية هادية — الشكل الأساسي.</small>'+(th==='light'?'<br><span class="pill g" style="margin-top:10px">الشكل الحالي</span>':'')+'</button>'
+    +'<button type="button" onclick="setAdmTheme(\'dark\');route()" style="text-align:right;background:var(--card);border:2px solid '+(th==='dark'?'var(--honey)':'var(--line)')+';border-radius:14px;padding:18px;cursor:pointer;color:var(--ink);font-family:inherit"><span style="display:flex;gap:6px;margin-bottom:12px"><i style="flex:1;height:34px;border-radius:8px;background:#14160F;border:1px solid #3A3F2E"></i><i style="flex:1;height:34px;border-radius:8px;background:#1E211A;border:1px solid #3A3F2E"></i><i style="flex:1;height:34px;border-radius:8px;background:#D9A83F"></i></span><b style="font-family:Cairo;font-size:17px">داكن فاخر</b><br><small style="color:var(--muted);font-size:14px">خلفية فحمية زيتية وكروت غامقة بحدود ناعمة ولمسات عسلية ذهبية.</small>'+(th==='dark'?'<br><span class="pill g" style="margin-top:10px">الشكل الحالي</span>':'')+'</button>'
+    +'</div>';
   }
   if(tab==='shipping'){
     var zones=(await sb.from('shipping_zones').select('*').order('sort_order')).data||[];
