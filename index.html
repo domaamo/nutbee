@@ -586,7 +586,7 @@ function maybeAbandon(){
   S.abandonedTimer=setTimeout(async function(){
     var items=S.cart.map(function(i){var p=prodById(i.id);return p?{id:p.id,name:p.name_ar,qty:i.qty,price:Number(p.price)}:null}).filter(Boolean);
     if(S.abandonedId){await sb.from('abandoned_carts').update({name:name,phone:phone,items:items,subtotal:cartSubtotal()}).eq('id',S.abandonedId)}
-    else{var r=await sb.from('abandoned_carts').insert({customer_id:S.customer?S.customer.id:null,name:name,phone:phone,items:items,subtotal:cartSubtotal(),status:'abandoned'}).select().single();if(r.data)S.abandonedId=r.data.id}
+    else{await sb.from('abandoned_carts').insert({customer_id:S.customer?S.customer.id:null,name:name,phone:phone,items:items,subtotal:cartSubtotal(),status:'abandoned'})}
   },1500);
 }
 var submitting=false;
@@ -610,14 +610,12 @@ async function submitOrder(){
     var ship=fs.free?0:Number(z.fee);var total=after+ship;
     var isCOD=CO.pm.type==='cod';
     var ord={customer_id:S.customer?S.customer.id:null,customer_name:name,phone:phone,alt_phone:$('#coAlt').value.trim()||null,customer_email:$('#coEmail').value.trim()||null,governorate:gov,city:city,address_line:addr,notes:$('#coNotes').value.trim()||null,subtotal:sub,shipping_fee:ship,discount_amount:bd.amount,total:total,coupon_code:bd.source==='coupon'?S.coupon:null,payment_method_id:CO.pm.id,payment_method_name:CO.pm.name_ar,payment_status:isCOD?'awaiting_payment':'awaiting_review',coupon_discount_amount:bd.source==='coupon'?bd.amount:0,loyalty_discount_amount:bd.source==='loyalty'?bd.amount:0,discount_source:bd.source,loyalty_redeemed:bd.source==='loyalty',shipping_free_by_threshold:fs.free,free_shipping_threshold_used:fs.free?fs.threshold:null,status:isCOD?'preparing':'awaiting_payment_confirmation'};
-    var r=await sb.from('orders').insert(ord).select().single();
+    var rpcItems=S.cart.map(function(i){return{product_id:i.id,quantity:i.qty}});
+    var r=await sb.rpc('create_order',{p_order:ord,p_items:rpcItems});
     if(r.error)throw new Error(r.error.message);
-    var order=r.data;
+    var order=Object.assign({},ord,(r.data||[])[0]);
+    if(!order.id)throw new Error('لم يتم إنشاء الطلب');
     var items=S.cart.map(function(i){var p=prodById(i.id);return{order_id:order.id,product_id:p.id,product_name:p.name_ar,size_label:p.size_label,unit_price:Number(p.price),quantity:i.qty,line_total:Number(p.price)*i.qty}});
-    var ir=await sb.from('order_items').insert(items);if(ir.error)throw new Error(ir.error.message);
-    await sb.from('order_status_history').insert({order_id:order.id,from_status:null,to_status:order.status,changed_by:'customer',note:'إنشاء الطلب'}).then(function(){},function(){});
-    // نقص المخزون
-    for(var k=0;k<S.cart.length;k++){var p2=prodById(S.cart[k].id);if(p2)await sb.from('products').update({stock_quantity:Math.max(0,p2.stock_quantity-S.cart[k].qty),sold_count:(p2.sold_count||0)+S.cart[k].qty}).eq('id',p2.id)}
     // رفع إثبات التحويل للباكت الخاص
     if(CO.pm.requires_proof&&CO.proofFile){
       var path=order.id+'/1-'+Date.now()+'-'+CO.proofFile.name.replace(/[^\w.\-]/g,'_');
@@ -625,7 +623,7 @@ async function submitOrder(){
       if(!up.error)await sb.from('payment_proofs').insert({order_id:order.id,storage_path:path,file_name:CO.proofFile.name,mime_type:CO.proofFile.type,size_bytes:CO.proofFile.size,attempt_number:1,status:'pending'});
     }
     if(S.abandonedId){await sb.from('abandoned_carts').update({status:'converted'}).eq('id',S.abandonedId);S.abandonedId=null}
-    if(bd.source==='loyalty'&&S.customer){await sb.from('customers').update({loyalty_count:0}).eq('id',S.customer.id);await sb.from('loyalty_log').insert({customer_id:S.customer.id,order_id:order.id,action:'redeemed',delta:-Number(S.loyalty.orders_required||5),note:'استخدام خصم الولاء'});S.customer.loyalty_count=0}
+    if(bd.source==='loyalty'&&S.customer){S.customer.loyalty_count=0}
     S.lastOrder=order;S.lastOrderItems=items;S.cart=[];S.coupon=null;S.couponInfo=null;CO.proofFile=null;updateCartBadge();
     location.hash='#/order-success';
   }catch(e){fail('حصلت مشكلة وإحنا بنعمل الطلب: '+esc(e.message||e));btn.disabled=false;btn.textContent='تأكيد الطلب'}
