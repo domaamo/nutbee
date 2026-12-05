@@ -229,7 +229,8 @@ table.adm td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:t
 var SUPA_URL='https://phvcujvkmgkjunzmfhrt.supabase.co';
 var SUPA_KEY='sb_publishable_kVSW0gAzVjEd7xKZEuGY1g_j_c90Knv';
 var sb = null;
-try{ sb = window.supabase.createClient(SUPA_URL, SUPA_KEY); }catch(e){ sb = null; }
+try{ sb = window.supabase.createClient(SUPA_URL, SUPA_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}}); }catch(e){ sb = null; }
+if(sb){sb.auth.onAuthStateChange(function(event){if(event==='SIGNED_IN'){var h=location.hash||'';if(h===''||h==='#'||h==='#/'||h.indexOf('access_token')>-1){location.hash='#/account'}}});}
 
 var S = {
   settings:{}, categories:[], products:[], posts:[], faqs:[], zones:[], payMethods:[],
@@ -752,7 +753,7 @@ function notFound(){
 /* ---------- الحساب ---------- */
 async function googleLogin(){
   var res=$('#loginErr');
-  var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:(location.origin+location.pathname)+'#/account'}});
+  var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(r.error){if(res)res.innerHTML='<div class="msg err">تسجيل الدخول بجوجل مش متظبط لسه في إعدادات المشروع. اللي ناقص: تفعيل مزوّد Google في Supabase (Authentication ← Providers ← Google) وحط الـ Client ID والـ Client Secret من Google Cloud. لحد ما يتظبط، تقدر تطلب كزائر عادي من غير حساب.</div>'}
 }
 function loginPage(){
@@ -1315,7 +1316,7 @@ function wipeSeed(np,nc,nr,nk){
 }
 /* ---------- التوجيه ---------- */
 function route(){
-  var h=location.hash||'#/';var path=h.slice(1).split('?')[0];var parts=path.split('/').filter(Boolean);
+  var h=location.hash||'#/';if(h.indexOf('access_token')>-1)h='#/';var path=h.slice(1).split('?')[0];var parts=path.split('/').filter(Boolean);
   document.title='Nutbee — مونة طبيعية';
   var notice=set('closure_message')||set('closure_notice');
   if(parts[0]==='admin'){adminPage(parts[1]||'');return}
